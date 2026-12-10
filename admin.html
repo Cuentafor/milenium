@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Milenium</title>
+<meta name="theme-color" content="#121212">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#121212;--papel:#f5f3f0;--linea:#e4dfd8;--suave:#6d6a66;--oro:#b8915a;--oro2:#9c7843;
+  --ok:#2e7d4f;--okf:#e3f3e9;--mal:#b3402f;--malf:#fbe7e3;--pend:#a86b12;--pendf:#fdf1dc;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--papel);color:#1a1a1a;font-size:15px;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.oculto{display:none!important}
+header{background:var(--negro);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{letter-spacing:.3em;font-weight:500}
+header button{background:none;border:1px solid #444;color:#ccc;border-radius:99px;padding:6px 12px;font-size:12px}
+.tabs{display:flex;background:var(--negro);position:sticky;top:52px;z-index:9;padding:0 8px}
+.tabs button{flex:1;background:none;border:0;color:#999;padding:12px 4px;font-weight:500;border-bottom:2px solid transparent;font-size:14px}
+.tabs button.act{color:#fff;border-color:var(--oro)}
+.tabs .badge{background:var(--oro);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:4px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.login{max-width:340px;margin:16vh auto 0;text-align:center;padding:16px}
+.login h1{letter-spacing:.3em;font-weight:500;margin-bottom:6px}
+.login p{color:var(--suave);margin-bottom:22px}
+input,select,textarea{width:100%;border:1px solid var(--linea);border-radius:10px;padding:11px 12px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oro)}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;background:var(--oro);color:#fff;border-radius:10px;padding:11px 16px;font-weight:600}
+.btn:hover{background:var(--oro2)}
+.btn.sec{background:#fff;color:#1a1a1a;border:1px solid var(--linea)}
+.btn.ok{background:var(--ok)} .btn.mal{background:var(--mal)} .btn.wa{background:#25d366;color:#0b3d1f}
+.btn.peq{padding:7px 11px;font-size:13px;border-radius:8px}
+.filtros{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.filtros button{background:#fff;border:1px solid var(--linea);border-radius:99px;padding:7px 14px;white-space:nowrap;font-size:13px}
+.filtros button.act{background:var(--negro);color:#fff;border-color:var(--negro)}
+.dia{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:20px 0 8px;font-weight:600}
+.cita{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;border-left:4px solid var(--linea)}
+.cita.pendiente{border-left-color:var(--pend);background:#fffdf8}
+.cita.aprobada{border-left-color:var(--ok)}
+.cita.rechazada,.cita.cancelada,.cita.novino{opacity:.6}
+.cita .fila{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cita .hora{font-size:20px;font-weight:600}
+.cita .quien{font-weight:600}
+.cita .det{color:var(--suave);font-size:13px}
+.cita .det a{color:var(--oro2)}
+.cita .acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cita ul{margin:6px 0 0 0;padding-left:16px;font-size:13px;color:var(--suave)}
+.est{font-size:11px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600}
+.est.pendiente{background:var(--pendf);color:var(--pend)} .est.aprobada{background:var(--okf);color:var(--ok)}
+.est.rechazada,.est.cancelada,.est.novino{background:var(--malf);color:var(--mal)}
+.vacio{color:var(--suave);text-align:center;padding:30px 0}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.tarjeta h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro2);margin-bottom:12px}
+.rejilla{display:grid;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;align-items:center;margin-bottom:6px}
+label.c span{display:block;font-size:12px;color:var(--suave);margin-bottom:4px}
+.hor{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.cli{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:11px 14px;margin-bottom:6px;cursor:pointer}
+.cli small{color:var(--suave)}
+.marcas span{font-size:11px;border-radius:99px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.m-con{background:#fff4d6;color:#8a6a10}.m-blo{background:var(--malf);color:var(--mal)}.m-max{background:#e8eef9;color:#2e4f8a}
+dialog{border:0;border-radius:16px;padding:20px;width:min(440px,94vw);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin-bottom:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.sw input[type=checkbox]{width:22px;height:22px;accent-color:var(--oro);flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;font-size:14px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast a{color:#7fe0a5;font-weight:600;margin-left:8px}
+.nota{font-size:13px;color:var(--suave);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f1ece4;border:1px solid var(--linea);border-radius:99px;padding:4px 10px;font-size:13px;margin:0 6px 6px 0}
+.chip a{color:var(--mal);text-decoration:none;font-weight:700}
+.qr{display:grid;place-items:center;gap:12px}
+.qr svg{border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <h1>MILENIUM</h1>
+  <p>Panel del dueño</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+  <p style="margin-top:12px"><button class="btn" id="entrar" style="width:100%">Entrar</button></p>
+  <p id="errPin" style="color:var(--mal);margin-top:10px"></p>
+</div>
+
+<div id="app" class="oculto">
+  <header><b>MILENIUM</b><button id="salir">Salir</button></header>
+  <nav class="tabs">
+    <button data-tab="agenda" class="act">Agenda <span class="badge oculto" id="nPend"></span></button>
+    <button data-tab="clientes">Clientes</button>
+    <button data-tab="ajustes">Ajustes</button>
+  </nav>
+
+  <main>
+    <!-- AGENDA -->
+    <section id="t-agenda">
+      <div class="filtros" id="filtros">
+        <button data-f="pendientes">Pendientes</button>
+        <button data-f="hoy" class="act">Hoy</button>
+        <button data-f="manana">Mañana</button>
+        <button data-f="proximas">Próximas</button>
+        <button data-f="pasadas">Últimos días</button>
+      </div>
+      <div id="listaCitas"></div>
+      <div class="g2" style="margin-top:16px">
+        <button class="btn sec" id="nuevaBtn">➕ Cita manual</button>
+        <button class="btn sec" id="cerrarBtn">🔒 Cerrar un rato</button>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="t-clientes" class="oculto">
+      <div class="g2" style="grid-template-columns:1fr auto;margin-bottom:12px">
+        <input id="buscaCli" placeholder="Buscar por nombre o teléfono">
+        <button class="btn" id="nuevoCli">➕</button>
+      </div>
+      <div class="filtros" id="filtrosCli">
+        <button data-f="todos" class="act">Todos</button>
+        <button data-f="conocidos">⭐ Conocidos</button>
+        <button data-f="bloqueados">⛔ Bloqueados</button>
+        <button data-f="faltas">⚠️ Con faltas</button>
+      </div>
+      <div id="listaCli"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="t-ajustes" class="oculto">
+      <div class="tarjeta">
+        <h3>Peluquería</h3>
+        <div class="rejilla">
+          <div class="g2">
+            <label class="c"><span>Nombre</span><input id="cNombre"></label>
+            <label class="c"><span>Subtítulo</span><input id="cSub"></label>
+          </div>
+          <label class="c"><span>Peluquero (sale en la portada)</span><input id="cPelu" placeholder="Jonathan"></label>
+          <label class="c"><span>Dirección</span><input id="cDir" placeholder="Calle, número, localidad"></label>
+          <div class="g2">
+            <label class="c"><span>Teléfono</span><input id="cTel" type="tel"></label>
+            <label class="c"><span>WhatsApp (con prefijo)</span><input id="cWa" type="tel" placeholder="34600123456"></label>
+          </div>
+          <div class="g2">
+            <label class="c"><span>Dirección de la web</span><input id="cWeb" placeholder="https://..."></label>
+            <label class="c"><span>Email de contacto</span><input id="cEmail" type="email"></label>
+          </div>
+          <label class="c"><span>Aviso bajo el botón de reservar</span><input id="cAviso"></label>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Servicios</h3>
+        <div class="g3" style="font-size:12px;color:var(--suave)"><span>Nombre</span><span>Minutos</span><span>Precio</span><span></span></div>
+        <div id="servs"></div>
+        <button class="btn sec peq" id="addServ">➕ Añadir servicio</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Horario</h3>
+        <div id="horario"></div>
+        <p class="nota">Formato: <b>09:30-13:30, 16:00-20:00</b>. Déjalo vacío si ese día se cierra.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+          <label class="c"><span>Huecos cada (min)</span><select id="cTramo"><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+          <label class="c"><span>Antelación mín. (min)</span><input id="cAnt" type="number" min="0" step="15"></label>
+          <label class="c"><span>Días a la vista</span><input id="cVista" type="number" min="1" max="90"></label>
+          <label class="c"><span>Personas por reserva</span><input id="cMaxP" type="number" min="1" max="6"></label>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Vacaciones y ratos cerrados</h3>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input type="date" id="fCerr"><button class="btn sec" id="addCerr">Cerrar día</button></div>
+        <div id="cerrados" style="margin-top:10px"></div>
+        <p class="nota" style="margin-top:12px">Ratos sueltos (una comida, un recado):</p>
+        <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px;margin-top:6px;align-items:center">
+          <input type="date" id="bFecha"><input type="time" id="bIni" step="300"><input type="time" id="bFin" step="300"><button class="btn sec" id="addBloq">+</button>
+        </div>
+        <div id="bloqueos" style="margin-top:10px"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Opiniones</h3>
+        <div class="rejilla">
+          <label class="c"><span>Enlace a las reseñas de Google</span><input id="cResUrl" placeholder="https://g.page/r/..."></label>
+          <div class="g2">
+            <label class="c"><span>Puntuación</span><input id="cResPunt" placeholder="4,9"></label>
+            <label class="c"><span>Nº de opiniones</span><input id="cResTot" placeholder="47"></label>
+          </div>
+        </div>
+        <p class="nota" style="margin:12px 0 6px">Frases para enseñar en la web. Pon solo opiniones que te hayan dejado y con las que estés conforme.</p>
+        <div id="frases"></div>
+        <button class="btn sec peq" id="addFrase">➕ Añadir frase</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Recordatorio diario</h3>
+        <div class="sw"><span>Avisarme por Telegram de las citas de mañana</span><input type="checkbox" id="cRecAct"></div>
+        <div class="g2" style="margin-top:12px;align-items:end">
+          <label class="c"><span>A qué hora</span><input type="time" id="cRecHora" step="3600"></label>
+          <button class="btn sec" id="probarRec">Probarlo ahora</button>
+        </div>
+        <p class="nota">Hace falta tener puesto el Cron Trigger <b>0 * * * *</b> en Cloudflare.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Aviso legal</h3>
+        <div class="rejilla">
+          <label class="c"><span>Titular (nombre y apellidos o empresa)</span><input id="cLegTit"></label>
+          <div class="g2">
+            <label class="c"><span>NIF / DNI</span><input id="cLegNif"></label>
+            <label class="c"><span>Email para ejercer derechos</span><input id="cLegMail" type="email"></label>
+          </div>
+        </div>
+        <p class="nota">Estos datos salen en <b>legal.html</b>. El texto es una plantilla general: conviene que lo revise un asesor.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Galería</h3>
+        <textarea id="cGal" placeholder="Una foto por línea. Ej.: fotos/local1.jpg"></textarea>
+        <p class="nota">Sube las fotos a la carpeta <b>fotos</b> del repositorio y escribe aquí su ruta.</p>
+      </div>
+
+      <p><button class="btn" id="guardarCfg" style="width:100%;padding:14px">Guardar ajustes</button></p>
+
+      <div class="tarjeta" style="margin-top:20px">
+        <h3>Código QR para el escaparate</h3>
+        <label class="c"><span>Dirección que abrirá el QR</span><input id="qrUrl" placeholder="https://..."></label>
+        <div class="qr" style="margin-top:14px" id="qrCaja"></div>
+        <div class="g2" style="margin-top:12px"><button class="btn sec" id="qrGen">Generar</button><button class="btn sec" id="qrBajar">Descargar</button></div>
+        <p class="nota">Imprímelo y pégalo en el escaparate y en el espejo. Al apuntar con el móvil se abre la página de reservas.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Bot de Telegram</h3>
+        <p class="nota" id="estadoTg" style="margin-bottom:10px"></p>
+        <button class="btn sec" id="conectarTg">Conectar / reconectar bot</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dCli">
+  <h3 id="dCliTit">Cliente</h3>
+  <div class="rejilla">
+    <label class="c"><span>Teléfono</span><input id="dTel" type="tel"></label>
+    <label class="c"><span>Nombre</span><input id="dNom"></label>
+    <div class="sw"><span>⭐ Conocido (se confirma solo)</span><input type="checkbox" id="dCon"></div>
+    <div class="sw"><span>⛔ Bloqueado (no puede reservar)</span><input type="checkbox" id="dBlo"></div>
+    <label class="c"><span>Reservas activas que puede tener a la vez</span><input id="dMax" type="number" min="1" max="10"></label>
+    <label class="c"><span>Nota privada</span><input id="dNota" placeholder="Ej.: viene con sus dos hijos"></label>
+    <p class="nota" id="dHist"></p>
+  </div>
+  <div class="g2" style="margin-top:16px"><button class="btn sec" onclick="dCli.close()">Cerrar</button><button class="btn" id="dGuardar">Guardar</button></div>
+</dialog>
+
+<dialog id="dNueva">
+  <h3>Apuntar cita manual</h3>
+  <div class="rejilla">
+    <div class="g2">
+      <label class="c"><span>Día</span><input type="date" id="nFecha"></label>
+      <label class="c"><span>Hora</span><input type="time" id="nHora" step="300"></label>
+    </div>
+    <label class="c"><span>Servicio</span><select id="nServ"></select></label>
+    <label class="c"><span>Nombre</span><input id="nNom" placeholder="Ej.: Pedro (llamó por teléfono)"></label>
+    <label class="c"><span>Teléfono (opcional)</span><input id="nTel" type="tel"></label>
+  </div>
+  <p class="nota">Queda confirmada y ocupa el hueco en la web.</p>
+  <div class="g2" style="margin-top:16px"><button class="btn sec" onclick="dNueva.close()">Cancelar</button><button class="btn" id="nGuardar">Guardar</button></div>
+</dialog>
+
+<div class="toast oculto" id="toast"></div>
+
+<script>
+// ====== CAMBIA AQUÍ la dirección de tu Worker de Cloudflare ======
+const API = "https://milenium-reservas.cuentacalifornia.workers.dev";
+// ==================================================================
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaLarga = (f) => { const d = new Date(f+"T12:00:00Z"); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
+function sumarDias(f,n){ const d=new Date(f+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+const verTel = (t) => { t = String(t||""); return t.startsWith("34") && t.length===11 ? `${t.slice(2,5)} ${t.slice(5,8)} ${t.slice(8)}` : t ? "+"+t : "—"; };
+const EST = { pendiente:"Pendiente", aprobada:"Confirmada", rechazada:"Rechazada", cancelada:"Cancelada por cliente", novino:"No vino" };
+
+let PIN = "";
+try { PIN = sessionStorage.getItem("milenium_pin") || ""; } catch {}
+let D = null, filtro = "hoy", filtroCli = "todos";
+
+async function api(ruta, datos){
+  const r = await fetch(API + "/api/admin/" + ruta, {
+    method: datos ? "POST" : "GET",
+    headers: { "x-pin": PIN, "content-type": "application/json" },
+    body: datos ? JSON.stringify(datos) : undefined,
+  });
+  const j = await r.json();
+  if (r.status === 401){ salir(); throw new Error("pin"); }
+  return j;
+}
+function toast(html, ms = 3500){
+  const t = $("toast"); t.innerHTML = html; t.classList.remove("oculto");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add("oculto"), ms);
+}
+
+// ---------- login
+async function entrar(){
+  PIN = $("pin").value.trim() || PIN;
+  $("errPin").textContent = "";
+  try {
+    await cargar();
+    try { sessionStorage.setItem("milenium_pin", PIN); } catch {}
+    $("login").classList.add("oculto"); $("app").classList.remove("oculto");
+  } catch (e) {
+    $("errPin").innerHTML = e.message === "pin" ? "PIN incorrecto"
+      : "No se puede conectar con el servidor.<br><small>Revisa que la línea <b>const API</b> de este archivo tenga la dirección de tu Worker de Cloudflare.</small>";
+  }
+}
+function salir(){ PIN = ""; try { sessionStorage.removeItem("milenium_pin"); } catch {} $("app").classList.add("oculto"); $("login").classList.remove("oculto"); }
+$("entrar").onclick = entrar;
+$("pin").onkeydown = (e) => { if (e.key === "Enter") entrar(); };
+$("salir").onclick = salir;
+
+async function cargar(){
+  D = await api("datos?dias=14");
+  if (!D.ok) throw new Error(D.error);
+  pintarAgenda(); pintarClientes(); pintarAjustes();
+}
+setInterval(() => {
+  if (PIN && !document.hidden && !$("dCli").open && !$("dNueva").open && $("t-ajustes").classList.contains("oculto")) cargar().catch(()=>{});
+}, 60000);
+
+document.querySelector(".tabs").onclick = (e) => {
+  const b = e.target.closest("button[data-tab]"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("act", x === b));
+  ["agenda","clientes","ajustes"].forEach(t => $("t-"+t).classList.toggle("oculto", t !== b.dataset.tab));
+};
+
+// ---------- agenda
+$("filtros").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtro = b.dataset.f;
+  $("filtros").querySelectorAll("button").forEach(x => x.classList.toggle("act", x === b));
+  pintarAgenda();
+};
+function pintarAgenda(){
+  const hoy = D.hoy, man = sumarDias(hoy,1);
+  const pend = D.reservas.filter(r => r.estado === "pendiente" && r.fecha >= hoy);
+  $("nPend").textContent = pend.length; $("nPend").classList.toggle("oculto", !pend.length);
+  let rs = D.reservas;
+  if (filtro === "pendientes") rs = pend;
+  else if (filtro === "hoy") rs = rs.filter(r => r.fecha === hoy);
+  else if (filtro === "manana") rs = rs.filter(r => r.fecha === man);
+  else if (filtro === "proximas") rs = rs.filter(r => r.fecha >= hoy && ["pendiente","aprobada"].includes(r.estado));
+  else if (filtro === "pasadas") rs = rs.filter(r => r.fecha < hoy).reverse();
+  if (!rs.length){ $("listaCitas").innerHTML = `<p class="vacio">No hay citas aquí.</p>`; return; }
+  let html = "", dia = "";
+  for (const r of rs){
+    if (r.fecha !== dia){ dia = r.fecha; html += `<p class="dia">${r.fecha===hoy?"Hoy · ":r.fecha===man?"Mañana · ":""}${fechaLarga(r.fecha)}</p>`; }
+    const cli = D.clientes.find(c => c.id === r.telefono) || {};
+    const pasada = r.fecha < hoy;
+    const p0 = r.personas[0];
+    let acc = "";
+    if (r.estado === "pendiente") acc = `<button class="btn ok peq" data-a="aprobar" data-id="${r.id}">✅ Aprobar</button>
+      <button class="btn sec peq" data-a="conocido" data-id="${r.id}">⭐ Aprobar y conocido</button>
+      <button class="btn mal peq" data-a="rechazar" data-id="${r.id}">❌ Rechazar</button>`;
+    else if (r.estado === "aprobada") acc = (r.telefono ? `<a class="btn wa peq" href="${esc(r.wa)}" target="_blank" rel="noopener">📲 WhatsApp</a>` : "") +
+      `<button class="btn sec peq" data-a="novino" data-id="${r.id}">🙅 No vino</button>` +
+      (pasada ? "" : `<button class="btn sec peq" data-a="rechazar" data-id="${r.id}">Anular</button>`);
+    else if (r.estado === "rechazada" && r.telefono && !pasada) acc = `<a class="btn wa peq" href="${esc(r.wa)}" target="_blank" rel="noopener">📲 Avisar por WhatsApp</a>`;
+    html += `<div class="cita ${r.estado}">
+      <div class="fila"><div><span class="hora">${r.inicio}</span> <span class="det">– ${r.fin}</span></div><span class="est ${r.estado}">${EST[r.estado]||r.estado}</span></div>
+      <div class="quien">${esc(p0.nombre)}${r.personas.length>1?` <span class="det">y ${r.personas.length-1} más</span>`:""} ${cli.conocido?"⭐":""}${cli.bloqueado?"⛔":""}</div>
+      <div class="det">${r.personas.length===1 ? esc(p0.servicio)+" · " : ""}${r.telefono ? `<a href="tel:+${r.telefono}">${verTel(r.telefono)}</a>` : "sin teléfono"}${r.idioma==="eu"?" · 🗣️ euskaraz":""}${r.origen==="panel"?" · a mano":""}${cli.faltas ? ` · <b style="color:var(--mal)">faltó ${cli.faltas}</b>` : ""}${cli.nota ? `<br>📝 ${esc(cli.nota)}` : ""}</div>
+      ${r.personas.length>1 ? `<ul>${r.personas.map(p => `<li>${p.inicio} · ${esc(p.nombre)} — ${esc(p.servicio)}</li>`).join("")}</ul>` : ""}
+      ${acc ? `<div class="acc">${acc}</div>` : ""}</div>`;
+  }
+  $("listaCitas").innerHTML = html;
+}
+$("listaCitas").onclick = async (e) => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const a = b.dataset.a;
+  if (a === "novino" && !confirm("¿Marcar que no se presentó? Se le apuntará una falta.")) return;
+  if (a === "rechazar" && !confirm("¿Rechazar / anular esta cita?")) return;
+  b.disabled = true;
+  try {
+    const r = await api("accion", { id: b.dataset.id, accion: a });
+    if (!r.ok){ toast(esc(r.error)); return; }
+    await cargar();
+    const res = r.reserva;
+    if (res.telefono && ["aprobada","rechazada"].includes(res.estado) && a !== "novino")
+      toast(`${res.estado === "aprobada" ? "Aprobada" : "Rechazada"}. <a href="${esc(res.wa)}" target="_blank" rel="noopener">Avisar por WhatsApp →</a>`, 9000);
+    else toast("Hecho");
+  } catch {} finally { b.disabled = false; }
+};
+
+$("nuevaBtn").onclick = () => {
+  $("nServ").innerHTML = D.config.servicios.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} (${s.min} min)</option>`).join("");
+  $("nFecha").value = filtro === "manana" ? sumarDias(D.hoy,1) : D.hoy;
+  $("nHora").value = ""; $("nNom").value = ""; $("nTel").value = "";
+  $("dNueva").showModal();
+};
+$("nGuardar").onclick = async () => {
+  const datos = { fecha:$("nFecha").value, hora:$("nHora").value, servicio:$("nServ").value, nombre:$("nNom").value.trim() || "Cita manual", telefono:$("nTel").value };
+  if (!datos.fecha || !datos.hora){ toast("Pon día y hora"); return; }
+  let r = await api("nueva", datos);
+  if (!r.ok && r.codigo === "solape" && confirm(r.error + "\n\n¿Apuntarla igualmente?")) r = await api("nueva", { ...datos, forzar:true });
+  if (!r.ok){ if (r.codigo !== "solape") toast(esc(r.error)); return; }
+  $("dNueva").close(); toast("Cita apuntada"); cargar();
+};
+$("cerrarBtn").onclick = () => {
+  document.querySelector('[data-tab="ajustes"]').click();
+  $("bFecha").value = filtro === "manana" ? sumarDias(D.hoy,1) : D.hoy;
+  $("bFecha").scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+// ---------- clientes
+$("filtrosCli").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtroCli = b.dataset.f;
+  $("filtrosCli").querySelectorAll("button").forEach(x => x.classList.toggle("act", x === b));
+  pintarClientes();
+};
+$("buscaCli").oninput = pintarClientes;
+function pintarClientes(){
+  const q = $("buscaCli").value.toLowerCase().replace(/\s/g,"");
+  let cs = D.clientes;
+  if (filtroCli === "conocidos") cs = cs.filter(c => c.conocido);
+  if (filtroCli === "bloqueados") cs = cs.filter(c => c.bloqueado);
+  if (filtroCli === "faltas") cs = cs.filter(c => c.faltas);
+  if (q) cs = cs.filter(c => (String(c.nombre||"").toLowerCase().replace(/\s/g,"") + c.id).includes(q));
+  $("listaCli").innerHTML = cs.length ? cs.map(c => `<div class="cli" data-t="${c.id}">
+    <div><b>${esc(c.nombre || "Sin nombre")}</b><br><small>${verTel(c.id)} · ${c.citas||0} citas${c.faltas?` · ${c.faltas} faltas`:""}</small></div>
+    <div class="marcas">${c.conocido?'<span class="m-con">⭐</span>':""}${c.bloqueado?'<span class="m-blo">⛔</span>':""}${(c.maxReservas||1)>1?`<span class="m-max">${c.maxReservas} reservas</span>`:""}</div>
+  </div>`).join("") : `<p class="vacio">No hay clientes${q||filtroCli!=="todos"?" con ese filtro":" todavía. Se añaden solos al reservar."}</p>`;
+}
+function abrirCliente(c){
+  c = c || {};
+  $("dCliTit").textContent = c.id ? "Editar cliente" : "Nuevo cliente";
+  $("dTel").value = c.id ? verTel(c.id) : ""; $("dTel").disabled = !!c.id;
+  $("dNom").value = c.nombre || ""; $("dCon").checked = !!c.conocido; $("dBlo").checked = !!c.bloqueado;
+  $("dMax").value = c.maxReservas || 1; $("dNota").value = c.nota || "";
+  $("dHist").textContent = c.id ? `Ha venido ${c.citas||0} veces · faltas: ${c.faltas||0}` : "";
+  $("dCli").dataset.tel = c.id || "";
+  $("dCli").showModal();
+}
+$("listaCli").onclick = (e) => { const d = e.target.closest(".cli"); if (d) abrirCliente(D.clientes.find(c => c.id === d.dataset.t)); };
+$("nuevoCli").onclick = () => abrirCliente(null);
+$("dGuardar").onclick = async () => {
+  const r = await api("cliente", {
+    telefono: $("dCli").dataset.tel || $("dTel").value, nombre: $("dNom").value.trim(),
+    conocido: $("dCon").checked, bloqueado: $("dBlo").checked, maxReservas: Number($("dMax").value) || 1, nota: $("dNota").value.trim(),
+  });
+  if (!r.ok){ toast(esc(r.error)); return; }
+  $("dCli").close(); toast("Cliente guardado"); cargar();
+};
+
+// ---------- ajustes
+let cerrados = [], bloqueos = [];
+function filaServ(s = {}){
+  const d = document.createElement("div"); d.className = "g3";
+  d.innerHTML = `<input class="sN" value="${esc(s.nombre||"")}" placeholder="Corte"><input class="sM" type="number" min="5" step="5" value="${s.min||30}">
+    <input class="sP" value="${esc(s.precio||"")}" placeholder="12 €"><button class="btn sec peq" title="Quitar">✕</button>`;
+  d.dataset.id = s.id || "";
+  d.querySelector("button").onclick = () => d.remove();
+  return d;
+}
+function filaFrase(f = {}){
+  const d = document.createElement("div"); d.style.cssText = "display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:6px";
+  d.innerHTML = `<div style="display:grid;gap:6px"><textarea class="fT" style="min-height:60px" placeholder="Lo que dijo el cliente">${esc(f.texto||"")}</textarea>
+    <input class="fA" value="${esc(f.autor||"")}" placeholder="Quién lo dijo (opcional)"></div><button class="btn sec peq">✕</button>`;
+  d.querySelector("button").onclick = () => d.remove();
+  return d;
+}
+function pintarCierres(){
+  cerrados.sort();
+  $("cerrados").innerHTML = cerrados.map(f => `<span class="chip">${fechaLarga(f)} <a href="#" data-c="${f}">✕</a></span>`).join("") || `<span class="nota">Ningún día cerrado</span>`;
+  bloqueos.sort((a,b) => (a.f+a.i).localeCompare(b.f+b.i));
+  $("bloqueos").innerHTML = bloqueos.map((b,i) => `<span class="chip">${fechaLarga(b.f)} · ${b.i}–${b.fin} <a href="#" data-b="${i}">✕</a></span>`).join("") || `<span class="nota">Ningún rato bloqueado</span>`;
+}
+$("cerrados").onclick = (e) => { const f = e.target.dataset?.c; if (f){ e.preventDefault(); cerrados = cerrados.filter(x => x !== f); pintarCierres(); } };
+$("bloqueos").onclick = (e) => { const i = e.target.dataset?.b; if (i !== undefined){ e.preventDefault(); bloqueos.splice(Number(i),1); pintarCierres(); } };
+$("addCerr").onclick = () => { const f = $("fCerr").value; if (f && !cerrados.includes(f)){ cerrados.push(f); pintarCierres(); } };
+$("addBloq").onclick = () => {
+  const f = $("bFecha").value, i = $("bIni").value, fin = $("bFin").value;
+  if (!f || !i || !fin){ toast("Pon día, hora de inicio y de fin"); return; }
+  if (fin <= i){ toast("La hora de fin tiene que ser posterior"); return; }
+  bloqueos.push({ f, i, fin, motivo:"" }); pintarCierres();
+};
+$("addServ").onclick = () => $("servs").appendChild(filaServ());
+$("addFrase").onclick = () => $("frases").appendChild(filaFrase());
+
+function pintarAjustes(){
+  const c = D.config, n = c.negocio, r = c.resenas || {}, lg = c.legal || {}, rec = c.recordatorio || {};
+  $("cNombre").value = n.nombre||""; $("cSub").value = n.subtitulo||""; $("cPelu").value = n.peluquero||"";
+  $("cDir").value = n.direccion||""; $("cTel").value = n.telefono||""; $("cWa").value = n.whatsapp||"";
+  $("cWeb").value = n.web||""; $("cEmail").value = n.email||""; $("cAviso").value = c.aviso||"";
+  $("servs").innerHTML = ""; c.servicios.forEach(s => $("servs").appendChild(filaServ(s)));
+  $("horario").innerHTML = [1,2,3,4,5,6,0].map(d => `<div class="hor"><span>${DIAS[d][0].toUpperCase()+DIAS[d].slice(1)}</span>
+    <input data-d="${d}" value="${esc((c.horario[String(d)]||[]).join(", "))}" placeholder="Cerrado"></div>`).join("");
+  $("cTramo").value = String(c.tramo||15); $("cAnt").value = c.antelacionMin ?? 60;
+  $("cVista").value = c.diasVista || 21; $("cMaxP").value = c.maxPersonas || 4;
+  cerrados = (c.cerrados||[]).filter(f => f >= D.hoy);
+  bloqueos = (c.bloqueos||[]).filter(b => b.f >= D.hoy);
+  pintarCierres();
+  $("cResUrl").value = r.url||""; $("cResPunt").value = r.puntuacion||""; $("cResTot").value = r.total||"";
+  $("frases").innerHTML = ""; (r.frases||[]).forEach(f => $("frases").appendChild(filaFrase(f)));
+  $("cLegTit").value = lg.titular||""; $("cLegNif").value = lg.nif||""; $("cLegMail").value = lg.email||"";
+  $("cRecAct").checked = rec.activo !== false; $("cRecHora").value = rec.hora || "20:00";
+  $("cGal").value = (c.galeria||[]).join("\n");
+  if (!$("qrUrl").value) $("qrUrl").value = n.web || location.href.replace(/admin\.html.*$/, "");
+  $("estadoTg").textContent = D.telegram ? "✅ Chat del dueño configurado (TG_CHAT_ID)." : "⚠️ Falta TG_CHAT_ID en Cloudflare. Escribe /id al bot para obtenerlo.";
+}
+$("guardarCfg").onclick = async () => {
+  const horario = {}; let malo = null;
+  document.querySelectorAll("#horario input").forEach(i => {
+    const t = i.value.split(/[,;]/).map(x => x.trim().replace(/\s*[-–]\s*/, "-")).filter(Boolean);
+    t.forEach(x => { if (!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x)) malo = x; });
+    horario[i.dataset.d] = t.map(x => x.split("-").map(h => h.padStart(5,"0")).join("-"));
+  });
+  if (malo){ toast(`Horario no válido: «${esc(malo)}». Usa 09:30-13:30`); return; }
+  const config = {
+    negocio: { nombre:$("cNombre").value.trim()||"Milenium", subtitulo:$("cSub").value.trim(), peluquero:$("cPelu").value.trim(),
+      direccion:$("cDir").value.trim(), telefono:$("cTel").value.trim(), whatsapp:$("cWa").value.trim(),
+      web:$("cWeb").value.trim(), email:$("cEmail").value.trim() },
+    servicios: [...$("servs").children].map(d => ({ id:d.dataset.id, nombre:d.querySelector(".sN").value.trim(), min:Number(d.querySelector(".sM").value), precio:d.querySelector(".sP").value.trim() })).filter(s => s.nombre),
+    horario, tramo:Number($("cTramo").value), antelacionMin:Number($("cAnt").value)||0,
+    diasVista:Number($("cVista").value)||21, maxPersonas:Number($("cMaxP").value)||4,
+    cerrados, bloqueos,
+    galeria: $("cGal").value.split("\n").map(x => x.trim()).filter(Boolean),
+    aviso: $("cAviso").value.trim(),
+    resenas: { url:$("cResUrl").value.trim(), puntuacion:$("cResPunt").value.trim(), total:$("cResTot").value.trim(),
+      frases: [...$("frases").children].map(d => ({ texto:d.querySelector(".fT").value.trim(), autor:d.querySelector(".fA").value.trim() })).filter(f => f.texto) },
+    legal: { titular:$("cLegTit").value.trim(), nif:$("cLegNif").value.trim(), email:$("cLegMail").value.trim() },
+    recordatorio: { activo:$("cRecAct").checked, hora:$("cRecHora").value || "20:00" },
+  };
+  if (!config.servicios.length){ toast("Pon al menos un servicio"); return; }
+  const r = await api("config", { config });
+  toast(r.ok ? "Ajustes guardados ✔" : esc(r.error));
+  if (r.ok) cargar();
+};
+$("conectarTg").onclick = async () => {
+  const r = await api("telegram", {});
+  toast(r.ok ? "Bot conectado ✔ Escríbele /start en Telegram." : "No se pudo: " + esc(r.error || JSON.stringify(r.telegram)), 8000);
+};
+$("probarRec").onclick = async () => {
+  const r = await api("recordatorio", {});
+  toast(r.ok ? `Enviado a Telegram (${r.citas} cita(s) mañana).` : esc(r.error));
+};
+
+// ---------- QR
+/* Generador de códigos QR (modo byte, corrección M, versiones 1-10). Sin dependencias. */
+function qrMatriz(texto){
+  const EC = {1:[10,[1,16]],2:[16,[1,28]],3:[26,[1,44]],4:[18,[2,32]],5:[24,[2,43]],
+    6:[16,[4,27]],7:[18,[4,31]],8:[22,[2,38],[2,39]],9:[22,[3,36],[2,37]],10:[26,[4,43],[1,44]]};
+  const ALIN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  const VINFO = {7:0x07C94,8:0x085BC,9:0x09A99,10:0x0A4D3};
+  const FINFO = [0x5412,0x5125,0x5E7C,0x5B4B,0x45F9,0x40CE,0x4F97,0x4AA0];
+  const datos = [...new TextEncoder().encode(texto)];
+  let ver = 0;
+  for (let v = 1; v <= 10; v++){
+    const [ec, ...gr] = EC[v];
+    const cap = gr.reduce((s,[b,d]) => s + b*d, 0);
+    if (datos.length*8 + 4 + (v < 10 ? 8 : 16) <= cap*8){ ver = v; break; }
+  }
+  if (!ver) throw new Error("La dirección es demasiado larga para el QR");
+  const [ecCw, ...grupos] = EC[ver];
+  const totalDatos = grupos.reduce((s,[b,d]) => s + b*d, 0);
+  const bits = [];
+  const push = (v,n) => { for (let i = n-1; i >= 0; i--) bits.push((v >> i) & 1); };
+  push(0b0100, 4); push(datos.length, ver < 10 ? 8 : 16); datos.forEach(b => push(b, 8));
+  for (let i = 0; i < 4 && bits.length < totalDatos*8; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const cw = [];
+  for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i,i+8).join(""), 2));
+  const relleno = [0xEC,0x11];
+  while (cw.length < totalDatos) cw.push(relleno[(cw.length - bits.length/8) % 2]);
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i-255];
+  const mul = (a,b) => (a && b) ? EXP[LOG[a]+LOG[b]] : 0;
+  let gen = [1];
+  for (let i = 0; i < ecCw; i++){
+    const sig = new Array(gen.length+1).fill(0);
+    for (let j = 0; j < gen.length; j++){ sig[j] ^= gen[j]; sig[j+1] ^= mul(gen[j], EXP[i]); }
+    gen = sig;
+  }
+  const rs = (bloque) => {
+    const r = bloque.concat(new Array(ecCw).fill(0));
+    for (let i = 0; i < bloque.length; i++){ const f = r[i]; if (!f) continue;
+      for (let j = 1; j < gen.length; j++) r[i+j] ^= mul(gen[j], f); }
+    return r.slice(bloque.length);
+  };
+  const bd = [], be = []; let pos = 0;
+  for (const [nb,d] of grupos) for (let i = 0; i < nb; i++){ const b = cw.slice(pos,pos+d); pos += d; bd.push(b); be.push(rs(b)); }
+  const final = [];
+  for (let i = 0; i < Math.max(...bd.map(b => b.length)); i++) bd.forEach(b => { if (i < b.length) final.push(b[i]); });
+  for (let i = 0; i < ecCw; i++) be.forEach(b => final.push(b[i]));
+  const n = ver*4 + 17;
+  const m = Array.from({length:n}, () => new Array(n).fill(null));
+  const fijo = Array.from({length:n}, () => new Array(n).fill(false));
+  const put = (y,x,v) => { m[y][x] = v; fijo[y][x] = true; };
+  const finder = (fy,fx) => {
+    for (let y = -1; y <= 7; y++) for (let x = -1; x <= 7; x++){
+      const Y = fy+y, X = fx+x; if (Y < 0 || X < 0 || Y >= n || X >= n) continue;
+      const dentro = y >= 0 && y <= 6 && x >= 0 && x <= 6;
+      put(Y, X, dentro && (y===0||y===6||x===0||x===6||(y>=2&&y<=4&&x>=2&&x<=4)) ? 1 : 0);
+    }
+  };
+  finder(0,0); finder(0,n-7); finder(n-7,0);
+  for (let i = 8; i < n-8; i++){ put(6,i,i%2===0?1:0); put(i,6,i%2===0?1:0); }
+  const cen = ALIN[ver];
+  for (const cy of cen) for (const cx of cen){
+    if ((cy <= 8 && cx <= 8) || (cy <= 8 && cx >= n-9) || (cy >= n-9 && cx <= 8)) continue;
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++)
+      put(cy+y, cx+x, (Math.abs(y)===2||Math.abs(x)===2||(y===0&&x===0)) ? 1 : 0);
+  }
+  put(n-8, 8, 1);
+  const posFormato = (i) => i < 6 ? [8,i] : i === 6 ? [8,7] : i === 7 ? [8,8] : i === 8 ? [7,8] : [14-i,8];
+  const posFormato2 = (i) => i < 7 ? [n-1-i,8] : [8, n-15+i];
+  for (let i = 0; i < 15; i++){ const [a,b] = posFormato(i), [c,d] = posFormato2(i); put(a,b,0); put(c,d,0); }
+  if (ver >= 7) for (let i = 0; i < 18; i++){
+    const b = (VINFO[ver] >> i) & 1;
+    put(Math.floor(i/3), n-11 + i%3, b); put(n-11 + i%3, Math.floor(i/3), b);
+  }
+  let bi = 0, arriba = true;
+  const bitDe = (i) => i < final.length*8 ? (final[i >> 3] >> (7 - (i & 7))) & 1 : 0;
+  for (let col = n-1; col > 0; col -= 2){
+    if (col === 6) col--;
+    for (let k = 0; k < n; k++){
+      const y = arriba ? n-1-k : k;
+      for (const x of [col, col-1]) if (!fijo[y][x]) m[y][x] = bitDe(bi++);
+    }
+    arriba = !arriba;
+  }
+  const MASCARAS = [(y,x)=>(y+x)%2===0,(y,x)=>y%2===0,(y,x)=>x%3===0,(y,x)=>(y+x)%3===0,
+    (y,x)=>(Math.floor(y/2)+Math.floor(x/3))%2===0,(y,x)=>(y*x)%2+(y*x)%3===0,
+    (y,x)=>((y*x)%2+(y*x)%3)%2===0,(y,x)=>((y+x)%2+(y*x)%3)%2===0];
+  const penaliza = (g) => {
+    let p = 0;
+    for (let i = 0; i < n; i++) for (const fila of [g[i], g.map(r => r[i])]){
+      let run = 1;
+      for (let j = 1; j < n; j++){ if (fila[j] === fila[j-1]) run++; else { if (run >= 5) p += 3 + run - 5; run = 1; } }
+      if (run >= 5) p += 3 + run - 5;
+      const s = "0000" + fila.join("") + "0000";
+      for (const t of ["10111010000","00001011101"]){ let k = -1; while ((k = s.indexOf(t, k+1)) !== -1) p += 40; }
+    }
+    for (let y = 0; y < n-1; y++) for (let x = 0; x < n-1; x++)
+      if (g[y][x] === g[y][x+1] && g[y][x] === g[y+1][x] && g[y][x] === g[y+1][x+1]) p += 3;
+    p += Math.floor(Math.abs(g.flat().filter(v => v).length*100/(n*n) - 50)/5)*10;
+    return p;
+  };
+  let mejor = null, mejorP = Infinity;
+  for (let k = 0; k < 8; k++){
+    const g = m.map((f,y) => f.map((v,x) => fijo[y][x] ? v : (MASCARAS[k](y,x) ? v^1 : v)));
+    for (let i = 0; i < 15; i++){
+      const b = (FINFO[k] >> (14-i)) & 1;
+      const [a,c] = posFormato(i), [d,e] = posFormato2(i);
+      g[a][c] = b; g[d][e] = b;
+    }
+    const p = penaliza(g);
+    if (p < mejorP){ mejorP = p; mejor = g; }
+  }
+  return mejor;
+}
+function qrSvg(texto, px = 300, margen = 4){
+  const m = qrMatriz(texto), n = m.length, t = n + margen*2;
+  let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) d += `M${x+margen} ${y+margen}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t} ${t}" width="${px}" height="${px}" shape-rendering="crispEdges">`
+    + `<rect width="${t}" height="${t}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+$("qrGen").onclick = () => {
+  const u = $("qrUrl").value.trim();
+  if (!u){ toast("Escribe la dirección de la web"); return; }
+  try { $("qrCaja").innerHTML = qrSvg(u); } catch (e) { toast(esc(e.message)); }
+};
+$("qrBajar").onclick = () => {
+  const svg = $("qrCaja").querySelector("svg");
+  if (!svg){ toast("Genera el QR primero"); return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([svg.outerHTML], {type:"image/svg+xml"}));
+  a.download = "milenium-qr.svg"; a.click(); URL.revokeObjectURL(a.href);
+};
+
+if (PIN) entrar();
+</script>
+</body>
+</html>

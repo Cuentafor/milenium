@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Milenium · Peluquería de caballeros en Ermua</title>
+<meta name="description" content="Peluquería de caballeros Milenium, en Ermua (Bizkaia). Corte, barba y rapado. Pide cita online en un minuto.">
+<meta name="theme-color" content="#121212">
+
+<!-- ===== Vista previa al compartir el enlace (WhatsApp, Telegram, Facebook) =====
+     CAMBIA las dos direcciones de abajo por las de tu web cuando la publiques.
+     Tienen que ser direcciones completas (https://...), si no, no sale la foto. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Milenium · Peluquería de caballeros en Ermua">
+<meta property="og:description" content="Pide cita online en un minuto. Corte, barba y rapado.">
+<meta property="og:image" content="https://TU-USUARIO.github.io/milenium/fotos/fachada.jpg">
+<meta property="og:url" content="https://TU-USUARIO.github.io/milenium/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="eu_ES">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ===== Datos del negocio para Google (revisa que todo sea correcto) ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Milenium Peluquería de Caballeros",
+  "description": "Peluquería de caballeros en Ermua: corte, barba y rapado.",
+  "image": "https://TU-USUARIO.github.io/milenium/fotos/fachada.jpg",
+  "url": "https://TU-USUARIO.github.io/milenium/",
+  "telephone": "+34943256039",
+  "priceRange": "€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Diputación Kalea, 3",
+    "addressLocality": "Ermua",
+    "addressRegion": "Bizkaia",
+    "postalCode": "48260",
+    "addressCountry": "ES"
+  },
+  "areaServed": ["Ermua", "Eibar", "Mallabia"],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "13:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#121212; --negro2:#1c1c1c; --gris:#2a2a2a; --linea:#e6e2dc;
+  --papel:#f7f5f2; --texto:#1a1a1a; --suave:#6d6a66; --plata:#d9d9d9;
+  --oro:#b8915a; --oro2:#9c7843; --ok:#2e7d4f; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--papel);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.marca{font-weight:500;letter-spacing:.38em;text-transform:uppercase}
+.oculto{display:none!important}
+
+/* cabecera */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:rgba(18,18,18,.94);backdrop-filter:blur(8px);color:#fff}
+.top .logo{text-decoration:none;font-size:15px;white-space:nowrap}
+.top nav{display:flex;gap:16px;align-items:center;font-size:13px}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a.cta{opacity:1;border:1px solid var(--oro);color:#fff;padding:7px 14px;border-radius:99px;white-space:nowrap}
+.idiomas{display:flex;border:1px solid #444;border-radius:99px;overflow:hidden;font-size:12px}
+.idiomas button{background:none;border:0;color:#aaa;padding:5px 10px}
+.idiomas button.act{background:var(--oro);color:#fff}
+@media(max-width:620px){.top nav a:not(.cta){display:none}}
+
+/* portada */
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;
+  background:#000 center/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.74))}
+.hero-in{position:relative;padding:40px 22px}
+.hero h1{font-size:clamp(34px,9vw,76px);font-weight:400;letter-spacing:.34em;margin-right:-.34em;line-height:1.1}
+.hero .sub{margin-top:10px;font-weight:300;letter-spacing:.12em;font-size:clamp(14px,3.6vw,18px);color:var(--plata)}
+.hero .linea{width:60px;height:1px;background:var(--oro);margin:20px auto}
+.hero .con{color:#cbbfa8;font-size:14px;margin-bottom:22px}
+.abierto{display:inline-flex;gap:8px;align-items:center;font-size:13px;margin-top:22px;color:#ddd}
+.abierto i{width:8px;height:8px;border-radius:50%;background:#888}
+.abierto.si i{background:#4cc27a;box-shadow:0 0 0 4px rgba(76,194,122,.2)}
+.btn{display:inline-block;border:0;background:var(--oro);color:#fff;padding:15px 30px;border-radius:99px;
+  font-weight:600;letter-spacing:.06em;text-decoration:none;font-size:15px;transition:.2s}
+.btn:hover{background:var(--oro2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--texto);border:1px solid var(--linea)}
+
+section.bloque{padding:62px 18px;max-width:980px;margin:0 auto}
+h2{font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--oro2);text-align:center}
+h2+.titulo{text-align:center;font-size:clamp(24px,5vw,32px);font-weight:500;margin:8px 0 32px}
+
+/* servicios */
+.servicios{border-top:1px solid var(--linea)}
+.serv{display:flex;align-items:baseline;gap:12px;padding:16px 4px;border-bottom:1px solid var(--linea)}
+.serv b{font-weight:500}
+.serv .pun{flex:1;border-bottom:1px dotted #c9c3ba;transform:translateY(-4px)}
+.serv small{color:var(--suave);font-size:12px;margin-left:6px}
+.serv .pr{font-weight:600;white-space:nowrap}
+
+/* reseñas */
+#resenas{background:#efebe4}
+.estrellas{text-align:center;font-size:30px;letter-spacing:.1em;color:var(--oro)}
+.nota{text-align:center;font-size:15px;color:var(--suave);margin-top:6px}
+.frases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.frase{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:16px 18px;font-size:14px}
+.frase cite{display:block;margin-top:10px;font-style:normal;color:var(--suave);font-size:13px}
+
+/* reservas */
+#reservar{background:var(--negro);color:#fff;max-width:none}
+#reservar .in{max-width:720px;margin:0 auto}
+#reservar h2{color:var(--oro)}
+.paso{margin-bottom:28px}
+.paso>.et{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#bbb;margin-bottom:12px}
+.paso .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--oro);color:var(--oro);font-size:12px;flex:0 0 auto}
+.pers{display:flex;gap:8px;flex-wrap:wrap}
+.pers button{background:var(--negro2);border:1px solid var(--gris);color:#fff;border-radius:12px;min-width:54px;padding:12px 14px;font-weight:500}
+.pers button.sel{border-color:var(--oro);background:#2a2418}
+.bloquePersona{background:var(--negro2);border:1px solid var(--gris);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.bloquePersona .quien{font-size:12px;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.bloquePersona input{width:100%;background:#151515;border:1px solid var(--gris);border-radius:10px;color:#fff;padding:12px;font:inherit;font-size:16px;margin-bottom:10px}
+.bloquePersona input:focus{outline:none;border-color:var(--oro)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:0 0 auto;background:#151515;border:1px solid var(--gris);color:#fff;border-radius:99px;padding:9px 14px;font-size:14px;white-space:nowrap}
+.chip.sel{border-color:var(--oro);background:#2a2418}
+.chip small{color:#999;margin-left:6px;font-size:12px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.dia{flex:0 0 66px;scroll-snap-align:start;background:var(--negro2);border:1px solid var(--gris);color:#fff;border-radius:var(--r);padding:10px 0;text-align:center}
+.dia small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#aaa}
+.dia b{display:block;font-size:22px;font-weight:500;line-height:1.2}
+.dia.sel{border-color:var(--oro);background:#2a2418}
+.dia:disabled{opacity:.28;cursor:default}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.hora{background:var(--negro2);border:1px solid var(--gris);color:#fff;border-radius:10px;padding:11px 0;font-weight:500}
+.hora.sel{background:var(--oro);border-color:var(--oro)}
+.franja{font-size:12px;color:#999;margin:14px 0 8px;letter-spacing:.08em;text-transform:uppercase}
+.vacio{color:#aaa;font-size:14px;padding:10px 0}
+.campo input{width:100%;background:var(--negro2);border:1px solid var(--gris);border-radius:10px;color:#fff;padding:14px;font:inherit;font-size:16px}
+.campo input:focus{outline:none;border-color:var(--oro)}
+.campo span{display:block;font-size:12px;color:#aaa;margin-bottom:6px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#bbb;margin-top:12px}
+.check input{margin-top:3px;accent-color:var(--oro);width:18px;height:18px;flex:0 0 auto}
+.check a{color:var(--oro)}
+.resumen{background:#1f1b14;border:1px solid #4a3d29;border-radius:var(--r);padding:14px 16px;font-size:14px;margin:18px 0}
+.resumen b{color:#fff;font-weight:600}
+.resumen .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.demo{background:#2a2418;border:1px solid var(--oro2);color:#e8d7bb;border-radius:var(--r);padding:14px 16px;font-size:14px;margin-bottom:24px}
+.error{background:#3a1d18;border:1px solid #7a3326;color:#ffd9d2;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.hecho{text-align:center;padding:30px 10px}
+.hecho .icono{font-size:46px}
+.hecho h3{font-size:22px;font-weight:500;margin:10px 0 8px}
+.hecho p{color:#ccc;max-width:460px;margin:0 auto 20px}
+.cargando{display:inline-block;width:18px;height:18px;border:2px solid #666;border-top-color:var(--oro);border-radius:50%;animation:g .8s linear infinite;vertical-align:middle}
+@keyframes g{to{transform:rotate(360deg)}}
+
+/* mis reservas */
+.mis{margin-top:36px;border-top:1px solid var(--gris);padding-top:24px}
+.mis h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#bbb;font-weight:500;margin-bottom:12px}
+.mi{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--negro2);border:1px solid var(--gris);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;font-size:14px}
+.est{font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.est.pendiente{background:#3d2e10;color:#f3c26b}
+.est.aprobada{background:#143523;color:#7fe0a5}
+.est.rechazada,.est.cancelada,.est.novino{background:#3a1d18;color:#ffb3a5}
+.mi button{background:none;border:0;color:#aaa;font-size:12px;text-decoration:underline;margin-top:4px;padding:0}
+
+/* galería */
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#ddd}
+dialog{border:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-width:94vw;max-height:88vh;border-radius:10px;display:block}
+
+/* dónde */
+.donde{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:760px){.donde{grid-template-columns:1fr 1.2fr}}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla td{padding:8px 2px;border-bottom:1px solid var(--linea)}
+.tabla td:last-child{text-align:right;color:var(--suave)}
+.tabla tr.hoy td{font-weight:600;color:var(--texto)}
+.contacto{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mapa{width:100%;min-height:300px;border:0;border-radius:var(--r);background:#e8e4de}
+footer{background:var(--negro);color:#888;text-align:center;font-size:12px;padding:30px 18px}
+footer .marca{color:#ddd;font-size:14px;display:block;margin-bottom:6px}
+footer a{color:#aaa;display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#" class="logo marca" id="logoTxt">Milenium</a>
+  <nav>
+    <a href="#servicios" data-t="navServicios">Servicios</a>
+    <a href="#galeria" data-t="navGaleria">Galería</a>
+    <a href="#donde" data-t="navDonde">Dónde estamos</a>
+    <a href="#reservar" class="cta" data-t="navReservar">Reservar</a>
+    <span class="idiomas"><button data-lang="es">ES</button><button data-lang="eu">EU</button></span>
+  </nav>
+</header>
+
+<section class="hero" id="hero" style="background-image:url('fotos/fachada.jpg')">
+  <div class="hero-in">
+    <h1 id="heroNombre">MILENIUM</h1>
+    <p class="sub" id="heroSub">Peluquería de caballeros</p>
+    <div class="linea"></div>
+    <p class="con oculto" id="heroCon"></p>
+    <a href="#reservar" class="btn" data-t="btnReservar">Reservar cita</a><br>
+    <span class="abierto" id="abierto"><i></i><span></span></span>
+  </div>
+</section>
+
+<section class="bloque" id="servicios">
+  <h2 data-t="navServicios">Servicios</h2>
+  <p class="titulo" data-t="tPrecios">Precios</p>
+  <div class="servicios" id="listaServicios"></div>
+</section>
+
+<section class="bloque oculto" id="resenas">
+  <h2 data-t="tResenas">Opiniones</h2>
+  <p class="titulo" data-t="tResenasH">Lo que dicen los clientes</p>
+  <div class="estrellas" id="estrellas"></div>
+  <p class="nota" id="notaResenas"></p>
+  <div class="frases" id="frases"></div>
+  <p style="text-align:center;margin-top:24px"><a class="btn sec" id="verResenas" target="_blank" rel="noopener"></a></p>
+</section>
+
+<section class="bloque" id="reservar">
+ <div class="in">
+  <h2 data-t="tReservaSec">Reserva online</h2>
+  <p class="titulo" data-t="tReservaH">Elige tu hueco</p>
+  <div class="demo oculto" id="demoAviso"></div>
+
+  <div id="formulario">
+    <div class="paso" id="pasoPersonas">
+      <div class="et"><span class="num">1</span><span data-t="pPersonas">¿Cuántas personas?</span></div>
+      <div class="pers" id="personas"></div>
+      <p style="font-size:12px;color:#999;margin-top:10px" data-t="pPersonasAyuda"></p>
+    </div>
+    <div class="paso">
+      <div class="et"><span class="num">2</span><span data-t="pServicio">Servicio</span></div>
+      <div id="bloquesPersonas"></div>
+    </div>
+    <div class="paso">
+      <div class="et"><span class="num">3</span><span data-t="pDia">Día</span></div>
+      <div class="dias" id="dias"></div>
+    </div>
+    <div class="paso">
+      <div class="et"><span class="num">4</span><span data-t="pHora">Hora</span></div>
+      <div id="horas"></div>
+    </div>
+    <div class="paso" id="pasoDatos">
+      <div class="et"><span class="num">5</span><span data-t="pDatos">Tus datos</span></div>
+      <label class="campo"><span data-t="lTelefono">Teléfono (WhatsApp)</span><input id="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 123 456"></label>
+      <label class="trampa" aria-hidden="true">Web <input id="web" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="acepto"><span id="textoAcepto"></span></label>
+      <div class="resumen oculto" id="resumen"></div>
+      <div class="error oculto" id="error"></div>
+      <p style="margin-top:18px"><button class="btn" id="enviar" disabled data-t="btnSolicitar">Solicitar reserva</button></p>
+      <p style="font-size:12px;color:#999;margin-top:12px" id="aviso"></p>
+    </div>
+  </div>
+
+  <div class="hecho oculto" id="hecho"></div>
+
+  <div class="mis oculto" id="mis">
+    <h3 data-t="tMisReservas">Mis reservas</h3>
+    <div id="listaMis"></div>
+  </div>
+ </div>
+</section>
+
+<section class="bloque" id="galeria">
+  <h2 data-t="navGaleria">Galería</h2>
+  <p class="titulo" data-t="tLocal">El local</p>
+  <div class="galeria" id="fotos"></div>
+</section>
+
+<section class="bloque" id="donde">
+  <h2 data-t="navDonde">Dónde estamos</h2>
+  <p class="titulo" data-t="tHorarioContacto">Horario y contacto</p>
+  <div class="donde">
+    <div>
+      <p id="direccion" style="margin-bottom:14px"></p>
+      <table class="tabla" id="tablaHorario"></table>
+      <div class="contacto" id="contacto"></div>
+    </div>
+    <iframe class="mapa" id="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>
+  </div>
+</section>
+
+<footer>
+  <span class="marca" id="pieNombre">Milenium</span>
+  <span id="pieSub">Peluquería de caballeros</span>
+  <br><a href="legal.html" data-t="legal">Aviso legal y privacidad</a>
+</footer>
+
+<dialog id="visor" onclick="this.close()"><img id="visorImg" alt=""></dialog>
+
+<script>
+// ====== CAMBIA AQUÍ la dirección de tu Worker de Cloudflare ======
+const API = "https://milenium-reservas.cuentacalifornia.workers.dev";
+// ==================================================================
+
+const T = {
+  es: {
+    navServicios:"Servicios", navGaleria:"Galería", navDonde:"Dónde estamos", navReservar:"Reservar",
+    tPrecios:"Precios", tResenas:"Opiniones", tResenasH:"Lo que dicen los clientes", verResenas:"Ver todas las opiniones en Google",
+    tReservaSec:"Reserva online", tReservaH:"Elige tu hueco", btnReservar:"Reservar cita",
+    pPersonas:"¿Cuántas personas?", pPersonasAyuda:"Si vienes con tus hijos o con alguien más, pide los huecos de una vez: quedan seguidos.",
+    pServicio:"Servicio", pDia:"Día", pHora:"Hora", pDatos:"Tus datos",
+    lNombre:"Tu nombre", lNombreN:"Nombre de la persona {n}", lTelefono:"Teléfono (WhatsApp)",
+    tu:"Tú", personaN:"Persona {n}", btnSolicitar:"Solicitar reserva", enviando:"Enviando…",
+    acepto:'Acepto que la peluquería use mi nombre y teléfono solo para gestionar esta cita y avisarme por WhatsApp (<a href="legal.html" target="_blank">más información</a>).',
+    eligeAntes:"Elige primero el servicio y el día.", buscando:"Buscando huecos libres…",
+    sinHuecos:"No quedan huecos libres este día. Prueba con otro.",
+    sinHuecosGrupo:"Este día no hay un hueco seguido para {n} personas. Prueba con otro día o reserva por separado.",
+    errAgenda:"No se pudo consultar la agenda. Revisa la conexión e inténtalo otra vez.",
+    errCargar:"No se pudo cargar la agenda. Recarga la página en un momento.",
+    errEnviar:"No hay conexión con la agenda. Inténtalo de nuevo.",
+    manana:"Mañana", tarde:"Tarde", hoy:"hoy", mnn:"mañana",
+    total:"Total", minutos:"min",
+    okTitulo:"Solicitud enviada", okTexto:"La peluquería revisará tu reserva y te confirmará por WhatsApp. El hueco queda guardado para ti mientras tanto.",
+    okTituloAuto:"¡Cita confirmada!", okTextoAuto:"Te esperamos.",
+    otra:"Hacer otra reserva", tMisReservas:"Mis reservas", cancelar:"Cancelar cita", cancelando:"Cancelando…",
+    confirmaCancelar:"¿Seguro que quieres cancelar esta cita?",
+    estados:{pendiente:"Pendiente",aprobada:"Confirmada",rechazada:"No disponible",cancelada:"Cancelada",novino:"No asististe"},
+    tLocal:"El local", tHorarioContacto:"Horario y contacto", cerrado:"Cerrado",
+    abierto:"Abierto ahora · hasta las {h}", abreHoy:"Cerrado · abre hoy a las {h}", cerradoAhora:"Cerrado ahora",
+    comoLlegar:"Cómo llegar", legal:"Aviso legal y privacidad", conQuien:"Con {quien}",
+    demoAviso:"<b>Vista previa.</b> La web todavía no está conectada con el servidor de reservas, así que los servicios y el horario que ves son de ejemplo y aún no se pueden pedir citas. Los pasos para conectarla están en la guía.",
+    demoHoras:"Aquí saldrán los huecos libres cuando la web esté conectada.",
+  },
+  eu: {
+    navServicios:"Zerbitzuak", navGaleria:"Argazkiak", navDonde:"Non gauden", navReservar:"Hitzordua",
+    tPrecios:"Prezioak", tResenas:"Iritziak", tResenasH:"Bezeroek diotena", verResenas:"Ikusi iritzi guztiak Google-n",
+    tReservaSec:"Hitzordua sarean", tReservaH:"Aukeratu zure ordua", btnReservar:"Hitzordua hartu",
+    pPersonas:"Zenbat lagun?", pPersonasAyuda:"Seme-alabekin edo beste norbaitekin bazatoz, eskatu orduak batera: jarraian geratuko dira.",
+    pServicio:"Zerbitzua", pDia:"Eguna", pHora:"Ordua", pDatos:"Zure datuak",
+    lNombre:"Zure izena", lNombreN:"{n}. lagunaren izena", lTelefono:"Telefonoa (WhatsApp)",
+    tu:"Zu", personaN:"{n}. laguna", btnSolicitar:"Hitzordua eskatu", enviando:"Bidaltzen…",
+    acepto:'Onartzen dut ileapaindegiak nire izena eta telefonoa erabiltzea hitzordu hau kudeatzeko eta WhatsApp bidez abisatzeko (<a href="legal.html" target="_blank">informazio gehiago</a>).',
+    eligeAntes:"Aukeratu lehenengo zerbitzua eta eguna.", buscando:"Ordu libreak bilatzen…",
+    sinHuecos:"Egun honetan ez dago ordu librerik. Saiatu beste egun batekin.",
+    sinHuecosGrupo:"Egun honetan ez dago {n} lagunentzako ordu jarraiturik. Saiatu beste egun batekin edo eskatu banaka.",
+    errAgenda:"Ezin izan da agenda kontsultatu. Begiratu konexioa eta saiatu berriro.",
+    errCargar:"Ezin izan da agenda kargatu. Kargatu orria berriro une batean.",
+    errEnviar:"Ez dago agendarekin konexiorik. Saiatu berriro.",
+    manana:"Goizez", tarde:"Arratsaldez", hoy:"gaur", mnn:"bihar",
+    total:"Guztira", minutos:"min",
+    okTitulo:"Eskaera bidalita", okTexto:"Ileapaindegiak zure eskaera begiratuko du eta WhatsApp bidez baieztatuko dizu. Bitartean, ordua gordeta geratzen da zuretzat.",
+    okTituloAuto:"Hitzordua baieztatuta!", okTextoAuto:"Hemen izango gaituzu.",
+    otra:"Beste hitzordu bat eskatu", tMisReservas:"Nire hitzorduak", cancelar:"Hitzordua bertan behera utzi", cancelando:"Bertan behera uzten…",
+    confirmaCancelar:"Ziur hitzordu hau bertan behera utzi nahi duzula?",
+    estados:{pendiente:"Zain",aprobada:"Baieztatuta",rechazada:"Ez dago libre",cancelada:"Bertan behera",novino:"Ez zinen etorri"},
+    tLocal:"Lokala", tHorarioContacto:"Ordutegia eta harremana", cerrado:"Itxita",
+    abierto:"Orain zabalik · {h}ak arte", abreHoy:"Itxita · gaur {h}etan zabalduko da", cerradoAhora:"Orain itxita",
+    comoLlegar:"Nola iritsi", legal:"Lege oharra eta pribatutasuna", conQuien:"{quien}-ekin",
+    demoAviso:"<b>Aurrebista.</b> Webgunea ez dago oraindik erreserba zerbitzariarekin konektatuta; ikusten dituzun zerbitzuak eta ordutegia adibideak dira, eta oraindik ezin da hitzordurik eskatu.",
+    demoHoras:"Hemen agertuko dira ordu libreak webgunea konektatuta dagoenean.",
+  },
+};
+const DIAS = {
+  es:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+  eu:["igandea","astelehena","asteartea","asteazkena","osteguna","ostirala","larunbata"],
+};
+const DIAS_C = { es:["dom","lun","mar","mié","jue","vie","sáb"], eu:["ig.","al.","ar.","az.","og.","ol.","lr."] };
+const MESES = {
+  es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+  eu:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const aMin = (s) => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+function sumarDias(f,n){ const d=new Date(f+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function ahoraMadrid(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return { fecha:`${p.year}-${p.month}-${p.day}`, min:+p.hour*60 + +p.minute };
+}
+const guardado = {
+  get(k, def){ try { return JSON.parse(localStorage.getItem("milenium_"+k)) ?? def; } catch { return def; } },
+  set(k, v){ try { localStorage.setItem("milenium_"+k, JSON.stringify(v)); } catch {} },
+};
+async function api(ruta, datos){
+  const r = await fetch(API + ruta, datos ? {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(datos)} : {});
+  return r.json();
+}
+
+let L = (new URLSearchParams(location.search).get("lang") || guardado.get("idioma","es"));
+if (L !== "eu") L = "es";
+const t = (k, v={}) => String(T[L][k] ?? k).replace(/\{(\w+)\}/g, (_,x) => v[x] ?? "");
+const fechaLarga = (f) => { const d = new Date(f+"T12:00:00Z");
+  return L === "eu" ? `${MESES.eu[d.getUTCMonth()].slice(0,-1)}ak ${d.getUTCDate()}, ${DIAS.eu[d.getUTCDay()]}`
+                    : `${DIAS.es[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES.es[d.getUTCMonth()]}`; };
+
+// Datos de ejemplo: se usan solo mientras el Worker no esté conectado.
+// Cuando lo conectes, mandan siempre los ajustes guardados en el panel.
+const CONFIG_DEMO = {
+  negocio: { nombre:"Milenium", subtitulo:"Peluquería de caballeros", peluquero:"Jonathan",
+    direccion:"Diputación Kalea, 3, 48260 Ermua, Bizkaia", telefono:"943 25 60 39", whatsapp:"", web:"", email:"" },
+  servicios: [
+    { id:"corte", nombre:"Corte de pelo", min:30, precio:"12 €" },
+    { id:"barba", nombre:"Arreglo de barba", min:15, precio:"7 €" },
+    { id:"corte-barba", nombre:"Corte + barba", min:45, precio:"17 €" },
+    { id:"infantil", nombre:"Corte infantil", min:30, precio:"10 €" },
+    { id:"rapado", nombre:"Rapado a máquina", min:15, precio:"8 €" },
+  ],
+  horario: { "0":[], "1":[], "2":["09:30-13:30","16:00-20:00"], "3":["09:30-13:30","16:00-20:00"],
+    "4":["09:30-13:30","16:00-20:00"], "5":["09:30-13:30","16:00-20:00"], "6":["09:00-14:00"] },
+  tramo:15, antelacionMin:60, diasVista:21, maxPersonas:4, cerrados:[], bloqueos:[],
+  galeria:["fotos/fachada.jpg"], aviso:"Tu reserva queda pendiente hasta que te la confirmemos por WhatsApp.",
+  resenas:{ url:"", puntuacion:"", total:"", frases:[] }, legal:{ titular:"", nif:"", email:"" },
+};
+
+let cfg = null;
+let sinServidor = false;
+const sel = { n:1, personas:[{nombre:"", servicio:null}], fecha:null, hora:null };
+
+function tramos(f){
+  if ((cfg.cerrados||[]).includes(f)) return [];
+  const d = new Date(f+"T12:00:00Z").getUTCDay();
+  return (cfg.horario[String(d)]||[]).map(x => x.split("-").map(y => y.trim()));
+}
+const servicioDe = (id) => cfg.servicios.find(s => s.id === id);
+const duracionTotal = () => sel.personas.slice(0, sel.n).reduce((s,p) => s + (servicioDe(p.servicio)?.min || 0), 0);
+const todosServicios = () => sel.personas.slice(0, sel.n).every(p => p.servicio);
+
+// ---------------------------------------------------------------- pintado
+function pintarTextos(){
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("act", b.dataset.lang === L));
+  $("textoAcepto").innerHTML = t("acepto");
+  $("pasoPersonas").classList.toggle("oculto", (cfg?.maxPersonas || 4) < 2);
+  $("demoAviso").classList.toggle("oculto", !sinServidor);
+  if (sinServidor) $("demoAviso").innerHTML = t("demoAviso");
+}
+
+function pintarInfo(){
+  const n = cfg.negocio;
+  document.title = `${n.nombre} · ${n.subtitulo}`;
+  $("heroNombre").textContent = n.nombre.toUpperCase();
+  $("logoTxt").textContent = $("pieNombre").textContent = n.nombre;
+  $("heroSub").textContent = $("pieSub").textContent = n.subtitulo;
+  $("heroCon").textContent = n.peluquero ? t("conQuien",{quien:n.peluquero}) : "";
+  $("heroCon").classList.toggle("oculto", !n.peluquero);
+  $("aviso").textContent = cfg.aviso || "";
+
+  $("listaServicios").innerHTML = cfg.servicios.map(s =>
+    `<div class="serv"><b>${esc(s.nombre)}<small>${s.min} ${t("minutos")}</small></b><span class="pun"></span><span class="pr">${esc(s.precio)}</span></div>`).join("");
+
+  // reseñas
+  const r = cfg.resenas || {};
+  const hay = r.url || (r.frases||[]).length;
+  $("resenas").classList.toggle("oculto", !hay);
+  if (hay){
+    const p = parseFloat(String(r.puntuacion).replace(",","."));
+    $("estrellas").textContent = p ? "★".repeat(Math.round(p)) + "☆".repeat(Math.max(0,5-Math.round(p))) : "";
+    $("notaResenas").textContent = p ? `${r.puntuacion}${r.total ? " · " + r.total + (L==="eu"?" iritzi":" opiniones") : ""}` : "";
+    $("frases").innerHTML = (r.frases||[]).map(f => `<blockquote class="frase">“${esc(f.texto)}”${f.autor?`<cite>${esc(f.autor)}</cite>`:""}</blockquote>`).join("");
+    $("verResenas").textContent = t("verResenas");
+    $("verResenas").href = r.url || "#";
+    $("verResenas").parentElement.classList.toggle("oculto", !r.url);
+  }
+
+  const ahora = ahoraMadrid(), hoyDia = new Date(ahora.fecha+"T12:00:00Z").getUTCDay();
+  $("tablaHorario").innerHTML = [1,2,3,4,5,6,0].map(d => {
+    const x = cfg.horario[String(d)] || [];
+    const nombre = DIAS[L][d];
+    return `<tr class="${d===hoyDia?"hoy":""}"><td>${nombre[0].toUpperCase()+nombre.slice(1)}</td><td>${x.length ? x.map(y=>y.replace("-"," – ")).join(" · ") : t("cerrado")}</td></tr>`;
+  }).join("");
+
+  const hoyT = tramos(ahora.fecha);
+  const dentro = hoyT.find(([a,b]) => ahora.min >= aMin(a) && ahora.min < aMin(b));
+  const prox = hoyT.find(([a]) => aMin(a) > ahora.min);
+  $("abierto").className = "abierto" + (dentro ? " si" : "");
+  $("abierto").lastElementChild.textContent = dentro ? t("abierto",{h:dentro[1]}) : prox ? t("abreHoy",{h:prox[0]}) : t("cerradoAhora");
+
+  $("direccion").innerHTML = n.direccion ? `📍 ${esc(n.direccion)}` : "";
+  const q = n.direccion ? `${n.nombre} ${n.direccion}` : `${n.nombre} ${n.subtitulo}`;
+  $("mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+  const c = [];
+  if (n.telefono) c.push(`<a class="btn sec" href="tel:${esc(n.telefono.replace(/\s/g,""))}">📞 ${esc(n.telefono)}</a>`);
+  if (n.whatsapp) c.push(`<a class="btn sec" href="https://wa.me/${esc(n.whatsapp.replace(/\D/g,""))}">WhatsApp</a>`);
+  c.push(`<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">${t("comoLlegar")}</a>`);
+  $("contacto").innerHTML = c.join("");
+
+  const fotos = cfg.galeria || [];
+  $("galeria").classList.toggle("oculto", !fotos.length);
+  $("fotos").innerHTML = fotos.map(u => `<img src="${esc(u)}" loading="lazy" alt="${esc(n.nombre)}">`).join("");
+}
+$("fotos").onclick = (e) => { if (e.target.tagName==="IMG"){ $("visorImg").src = e.target.src; $("visor").showModal(); } };
+
+function pintarPersonas(){
+  const max = Math.max(1, cfg.maxPersonas || 4);
+  $("personas").innerHTML = Array.from({length:max}, (_,i) =>
+    `<button data-n="${i+1}" class="${sel.n===i+1?"sel":""}">${i+1}</button>`).join("");
+  $("bloquesPersonas").innerHTML = sel.personas.slice(0, sel.n).map((p,i) => `
+    <div class="bloquePersona" data-i="${i}">
+      <div class="quien">${i===0 ? t("tu") : t("personaN",{n:i+1})}</div>
+      <input class="nom" value="${esc(p.nombre)}" maxlength="60" autocomplete="${i===0?"name":"off"}"
+             placeholder="${i===0 ? t("lNombre") : t("lNombreN",{n:i+1})}">
+      <div class="chips">${cfg.servicios.map(s =>
+        `<button class="chip ${p.servicio===s.id?"sel":""}" data-s="${esc(s.id)}">${esc(s.nombre)}<small>${s.min}′ · ${esc(s.precio)}</small></button>`).join("")}</div>
+    </div>`).join("");
+}
+$("personas").onclick = (e) => {
+  const b = e.target.closest("button[data-n]"); if (!b) return;
+  sel.n = Number(b.dataset.n); sel.hora = null;
+  while (sel.personas.length < sel.n) sel.personas.push({nombre:"", servicio:sel.personas[0].servicio});
+  pintarPersonas(); cargarHoras(); revisar();
+};
+$("bloquesPersonas").onclick = (e) => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const bloque = c.closest(".bloquePersona");
+  sel.personas[Number(bloque.dataset.i)].servicio = c.dataset.s;
+  sel.hora = null;
+  // Solo se marca el elegido: redibujar todo quitaría el foco de los nombres.
+  bloque.querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === c));
+  cargarHoras(); revisar();
+};
+$("bloquesPersonas").addEventListener("input", (e) => {
+  if (!e.target.classList.contains("nom")) return;
+  sel.personas[Number(e.target.closest(".bloquePersona").dataset.i)].nombre = e.target.value;
+  revisar();
+});
+
+function pintarDias(){
+  const hoy = ahoraMadrid().fecha;
+  let html = "";
+  for (let i = 0; i <= (cfg.diasVista||21); i++){
+    const f = sumarDias(hoy, i), d = new Date(f+"T12:00:00Z");
+    html += `<button class="dia ${sel.fecha===f?"sel":""}" data-f="${f}" ${tramos(f).length?"":"disabled"}>
+      <small>${i===0?t("hoy"):i===1?t("mnn"):DIAS_C[L][d.getUTCDay()]}</small><b>${d.getUTCDate()}</b><small>${MESES[L][d.getUTCMonth()].slice(0,3)}</small></button>`;
+  }
+  $("dias").innerHTML = html;
+}
+$("dias").onclick = (e) => {
+  const b = e.target.closest(".dia"); if (!b || b.disabled) return;
+  sel.fecha = b.dataset.f; sel.hora = null;
+  pintarDias(); cargarHoras(); revisar();
+};
+
+let pedido = 0;
+async function cargarHoras(){
+  if (sinServidor){ $("horas").innerHTML = `<p class="vacio">${t("demoHoras")}</p>`; return; }
+  if (!todosServicios() || !sel.fecha){ $("horas").innerHTML = `<p class="vacio">${t("eligeAntes")}</p>`; return; }
+  const n = ++pedido;
+  $("horas").innerHTML = `<p class="vacio"><span class="cargando"></span> ${t("buscando")}</p>`;
+  const lista = sel.personas.slice(0, sel.n).map(p => p.servicio).join(",");
+  try {
+    const d = await api(`/api/huecos?fecha=${sel.fecha}&servicios=${encodeURIComponent(lista)}`);
+    if (n !== pedido) return;
+    const hs = d.huecos || [];
+    if (!hs.length){ $("horas").innerHTML = `<p class="vacio">${sel.n>1 ? t("sinHuecosGrupo",{n:sel.n}) : t("sinHuecos")}</p>`; return; }
+    const man = hs.filter(h => aMin(h) < 14*60), tar = hs.filter(h => aMin(h) >= 14*60);
+    const g = (tit, arr) => arr.length ? `<p class="franja">${tit}</p><div class="horas">${arr.map(h => `<button class="hora ${sel.hora===h?"sel":""}" data-h="${h}">${h}</button>`).join("")}</div>` : "";
+    $("horas").innerHTML = g(t("manana"), man) + g(t("tarde"), tar);
+  } catch {
+    if (n === pedido) $("horas").innerHTML = `<p class="vacio">${t("errAgenda")}</p>`;
+  }
+}
+$("horas").onclick = (e) => {
+  const b = e.target.closest(".hora"); if (!b) return;
+  sel.hora = b.dataset.h;
+  $("horas").querySelectorAll(".hora").forEach(x => x.classList.toggle("sel", x === b));
+  revisar();
+  $("pasoDatos").scrollIntoView({behavior:"smooth", block:"start"});
+};
+
+function revisar(){
+  const ps = sel.personas.slice(0, sel.n);
+  const nombresOk = ps.every(p => p.nombre.trim().length >= 2);
+  const listo = todosServicios() && nombresOk && sel.fecha && sel.hora && $("telefono").value.replace(/\D/g,"").length >= 9 && $("acepto").checked;
+  $("enviar").disabled = !listo || sinServidor;
+  if (todosServicios() && sel.fecha && sel.hora){
+    let m = aMin(sel.hora);
+    const filas = ps.map(p => {
+      const s = servicioDe(p.servicio), ini = m; m += s.min;
+      return `<div class="l"><span>${ini === aMin(sel.hora) ? "" : ""}<b>${String(Math.floor(ini/60)).padStart(2,"0")}:${String(ini%60).padStart(2,"0")}</b> ${esc(p.nombre.trim() || (ps.indexOf(p)===0 ? t("tu") : t("personaN",{n:ps.indexOf(p)+1})))}</span><span>${esc(s.nombre)} · ${esc(s.precio)}</span></div>`;
+    }).join("");
+    $("resumen").classList.remove("oculto");
+    $("resumen").innerHTML = `<div style="margin-bottom:8px">${fechaLarga(sel.fecha)}</div>${filas}
+      <div class="l" style="border-top:1px solid #4a3d29;margin-top:8px;padding-top:8px"><span>${t("total")}</span><span>${duracionTotal()} ${t("minutos")}</span></div>`;
+  } else $("resumen").classList.add("oculto");
+}
+["telefono","acepto"].forEach(id => $(id).addEventListener("input", revisar));
+
+$("enviar").onclick = async () => {
+  $("error").classList.add("oculto");
+  $("enviar").disabled = true;
+  $("enviar").innerHTML = `<span class="cargando"></span> ${t("enviando")}`;
+  try {
+    const d = await api("/api/reservar", {
+      personas: sel.personas.slice(0, sel.n).map(p => ({ nombre: p.nombre.trim(), servicio: p.servicio })),
+      fecha: sel.fecha, hora: sel.hora, telefono: $("telefono").value, idioma: L, web: $("web").value,
+    });
+    if (!d.ok){
+      $("error").textContent = d.error || "Error";
+      $("error").classList.remove("oculto");
+      if (d.codigo === "ocupado"){ sel.hora = null; cargarHoras(); }
+      return;
+    }
+    guardado.set("datos", { nombre: sel.personas[0].nombre.trim(), telefono: $("telefono").value });
+    const mias = guardado.get("reservas", []); mias.unshift(d.id); guardado.set("reservas", mias.slice(0,10));
+    mostrarHecho(d.estado);
+    cargarMias();
+  } catch {
+    $("error").textContent = t("errEnviar");
+    $("error").classList.remove("oculto");
+  } finally {
+    $("enviar").textContent = t("btnSolicitar"); revisar();
+  }
+};
+
+let estadoHecho = null;
+function mostrarHecho(estado){
+  estadoHecho = estado;
+  const ok = estado === "aprobada";
+  const ps = sel.personas.slice(0, sel.n);
+  $("formulario").classList.add("oculto");
+  $("hecho").classList.remove("oculto");
+  $("hecho").innerHTML = `<div class="icono">${ok ? "✅" : "⏳"}</div>
+    <h3>${ok ? t("okTituloAuto") : t("okTitulo")}</h3>
+    <p>${ps.map(p => esc(servicioDe(p.servicio).nombre)).join(" + ")} · ${fechaLarga(sel.fecha)} · <b>${sel.hora}</b><br>
+    ${ok ? t("okTextoAuto") : t("okTexto")}</p>
+    <button class="btn sec" style="color:#fff;border-color:#444" id="otra">${t("otra")}</button>`;
+  $("hecho").scrollIntoView({behavior:"smooth", block:"start"});
+  $("otra").onclick = () => {
+    estadoHecho = null;
+    sel.hora = null; $("hecho").classList.add("oculto"); $("formulario").classList.remove("oculto");
+    cargarHoras(); revisar();
+  };
+}
+
+async function cargarMias(){
+  const ids = guardado.get("reservas", []);
+  if (!ids.length){ $("mis").classList.add("oculto"); return; }
+  try {
+    const d = await api("/api/estado?ids=" + ids.join(","));
+    const hoy = ahoraMadrid().fecha;
+    const rs = (d.reservas||[]).filter(r => r.fecha >= hoy).sort((a,b) => (a.fecha+a.inicio).localeCompare(b.fecha+b.inicio));
+    guardado.set("reservas", rs.map(r => r.id));
+    if (!rs.length){ $("mis").classList.add("oculto"); return; }
+    $("mis").classList.remove("oculto");
+    $("listaMis").innerHTML = rs.map(r => `<div class="mi"><div>
+      <b>${r.personas.map(p => esc(p.servicio)).join(" + ")}</b>
+      ${r.personas.length>1 ? `<br><small style="color:#999">${r.personas.map(p => `${p.inicio} ${esc(p.nombre)}`).join(" · ")}</small>` : ""}
+      <br>${fechaLarga(r.fecha)} · ${r.inicio}
+      ${["pendiente","aprobada"].includes(r.estado) ? `<br><button data-id="${r.id}">${t("cancelar")}</button>` : ""}</div>
+      <span class="est ${r.estado}">${T[L].estados[r.estado]||r.estado}</span></div>`).join("");
+  } catch {}
+}
+$("listaMis").onclick = async (e) => {
+  const id = e.target.dataset?.id; if (!id) return;
+  if (!confirm(t("confirmaCancelar"))) return;
+  e.target.textContent = t("cancelando");
+  await api("/api/cancelar", { id }).catch(()=>{});
+  cargarMias(); cargarHoras();
+};
+
+document.querySelector(".idiomas").onclick = (e) => {
+  const b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === L) return;
+  L = b.dataset.lang; guardado.set("idioma", L);
+  pintarTextos(); pintarInfo(); pintarPersonas(); pintarDias(); cargarHoras(); revisar(); cargarMias();
+  if (estadoHecho) mostrarHecho(estadoHecho);   // también el mensaje de «solicitud enviada»
+};
+
+async function iniciar(){
+  const d = guardado.get("datos", null);
+  try {
+    cfg = (await api("/api/config")).config;
+  } catch {
+    cfg = CONFIG_DEMO; sinServidor = true;   // la web se ve igual, pero sin pedir citas
+  }
+  sel.personas[0].servicio = cfg.servicios[0]?.id || null;
+  if (d){ sel.personas[0].nombre = d.nombre || ""; $("telefono").value = d.telefono || ""; }
+  pintarTextos(); pintarInfo(); pintarPersonas(); pintarDias(); cargarHoras(); revisar();
+  if (!sinServidor) cargarMias();
+}
+iniciar();
+</script>
+</body>
+</html>

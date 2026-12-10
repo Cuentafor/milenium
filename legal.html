@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aviso legal y privacidad · Milenium</title>
+<meta name="theme-color" content="#121212">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#121212;--papel:#f7f5f2;--linea:#e6e2dc;--suave:#6d6a66;--oro:#b8915a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--papel);color:#1a1a1a;line-height:1.65;font-size:15px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--negro);color:#fff}
+.top a{color:#fff;text-decoration:none;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:14px}
+.idiomas{display:flex;border:1px solid #444;border-radius:99px;overflow:hidden;font-size:12px}
+.idiomas button{background:none;border:0;color:#aaa;padding:5px 10px;cursor:pointer;font:inherit}
+.idiomas button.act{background:var(--oro);color:#fff}
+main{max-width:760px;margin:0 auto;padding:36px 18px 60px}
+h1{font-size:26px;font-weight:500;margin-bottom:6px}
+.fecha{color:var(--suave);font-size:13px;margin-bottom:26px}
+h2{font-size:16px;font-weight:600;margin:28px 0 8px;color:var(--negro)}
+p,li{margin-bottom:10px}
+ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+td{padding:8px 4px;border-bottom:1px solid var(--linea);vertical-align:top}
+td:first-child{color:var(--suave);width:38%}
+a{color:#8a6a2f}
+.volver{display:inline-block;margin-top:34px;border:1px solid var(--linea);background:#fff;border-radius:99px;padding:11px 20px;text-decoration:none;color:#1a1a1a}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" id="marca">Milenium</a>
+  <span class="idiomas"><button data-lang="es">ES</button><button data-lang="eu">EU</button></span>
+</header>
+<main id="texto"></main>
+
+<script>
+// ====== CAMBIA AQUÍ la dirección de tu Worker de Cloudflare ======
+const API = "https://milenium-reservas.cuentacalifornia.workers.dev";
+// ==================================================================
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L = (new URLSearchParams(location.search).get("lang")) || (localStorage.getItem("milenium_idioma")||"").replace(/"/g,"") || "es";
+if (L !== "eu") L = "es";
+let cfg = null;
+// Datos de ejemplo mientras el Worker no esté conectado.
+const CONFIG_DEMO = { negocio:{ nombre:"Milenium", subtitulo:"Peluquería de caballeros",
+  direccion:"Diputación Kalea, 3, 48260 Ermua, Bizkaia", telefono:"943 25 60 39", email:"" },
+  legal:{ titular:"", nif:"", email:"" } };
+
+function fila(k, v){ return v ? `<tr><td>${k}</td><td>${esc(v)}</td></tr>` : ""; }
+
+function pintar(){
+  const n = cfg?.negocio || {}, lg = cfg?.legal || {};
+  const titular = lg.titular || n.nombre || "Milenium";
+  const contacto = lg.email || n.email || n.telefono || "";
+  document.documentElement.lang = L;
+  $("marca").textContent = n.nombre || "Milenium";
+  document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("act", b.dataset.lang === L));
+
+  const datos = `<table>
+    ${fila(L==="eu"?"Titularra":"Titular", titular)}
+    ${fila(L==="eu"?"IFZ/NAN":"NIF/DNI", lg.nif)}
+    ${fila(L==="eu"?"Helbidea":"Dirección", n.direccion)}
+    ${fila(L==="eu"?"Telefonoa":"Teléfono", n.telefono)}
+    ${fila(L==="eu"?"Harremana":"Contacto", contacto)}
+  </table>`;
+
+  $("texto").innerHTML = L === "eu" ? `
+    <h1>Lege oharra eta pribatutasuna</h1>
+    <p class="fecha">Azken eguneratzea: <span id="hoy"></span></p>
+    <h2>1. Webgunearen titularra</h2>${datos}
+    <h2>2. Webgunearen helburua</h2>
+    <p>Webgune honen helburua ileapaindegiaren zerbitzuei eta ordutegiari buruzko informazioa ematea eta hitzorduak sarean eskatzeko aukera eskaintzea da.</p>
+    <h2>3. Zure datuekin zer egiten dugun</h2>
+    <p>Hitzordua eskatzean, <b>izena eta telefono zenbakia</b> eskatzen dizkizugu, eta aukeratutako zerbitzua, eguna eta ordua gordetzen ditugu.</p>
+    <table>
+      <tr><td>Zertarako</td><td>Hitzordua kudeatzeko eta WhatsApp bidez baieztatzeko edo gogorarazteko.</td></tr>
+      <tr><td>Zergatik legezkoa den</td><td>Zure baimena, eskaera bidali aurretik ematen duzuna.</td></tr>
+      <tr><td>Noiz arte</td><td>Hitzordua igaro ondoren, bezeroen historia gordetzeko behar den denbora. Ezabatzeko eskatu dezakezu noiznahi.</td></tr>
+      <tr><td>Nori ematen zaizkion</td><td>Inori ez, zerbitzaria eskaintzen duten enpresei izan ezik (Google Firebase eta Cloudflare), eta WhatsApp bidez abisatzeko erabiltzen den Meta plataformari. Enpresa horiek Europatik kanpo ere tratatu ditzakete datuak, Europako Batzordeak onartutako bermeekin.</td></tr>
+    </table>
+    <h2>4. Zure eskubideak</h2>
+    <p>Zure datuak ikusteko, zuzentzeko, ezabatzeko, mugatzeko edo horien aurka egiteko eskubidea duzu, baita emandako baimena kentzeko ere. Horretarako, idatzi edo deitu goiko harremanetarako bidera.</p>
+    <p>Erantzuna egokia ez dela uste baduzu, erreklamazioa aurkez dezakezu Datuak Babesteko Espainiako Bulegoan (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>) edo Eusko Jaurlaritzaren Datuak Babesteko Bulegoan.</p>
+    <h2>5. Cookieak</h2>
+    <p>Webgune honek ez du cookierik erabiltzen jarraipena egiteko, ezta publizitaterako ere. Zure nabigatzailean bakarrik gordetzen dira zuk aukeratutako hizkuntza eta zure hitzorduen erreferentzia, orria berriro irekitzean ikusi ahal izateko. Nabigatzailearen datuak ezabatuz kendu daitezke.</p>
+    <p>Mapa Google Maps-ek erakusten du; atal hori kargatzean, Google-k zure konexioaren datuak jaso ditzake, bere baldintzen arabera.</p>
+    <h2>6. Jabetza intelektuala</h2>
+    <p>Webgune honetako testuak eta argazkiak titularrarenak dira. Ezin dira kopiatu edo erabili baimenik gabe.</p>
+    <a class="volver" href="index.html">← Hasierara itzuli</a>
+  ` : `
+    <h1>Aviso legal y política de privacidad</h1>
+    <p class="fecha">Última actualización: <span id="hoy"></span></p>
+    <h2>1. Titular de la web</h2>${datos}
+    <h2>2. Finalidad de la web</h2>
+    <p>Esta web informa de los servicios y el horario de la peluquería y permite pedir cita online.</p>
+    <h2>3. Qué hacemos con tus datos</h2>
+    <p>Al pedir cita te pedimos tu <b>nombre y tu teléfono</b>, y guardamos el servicio, el día y la hora que has elegido.</p>
+    <table>
+      <tr><td>Para qué</td><td>Gestionar tu cita y confirmártela o recordártela por WhatsApp.</td></tr>
+      <tr><td>Base legal</td><td>Tu consentimiento, que nos das antes de enviar la solicitud.</td></tr>
+      <tr><td>Cuánto tiempo</td><td>Tras la cita, el tiempo necesario para mantener el historial de clientes. Puedes pedir que los borremos cuando quieras.</td></tr>
+      <tr><td>A quién se ceden</td><td>A nadie, salvo a los proveedores que alojan el servicio (Google Firebase y Cloudflare) y a Meta si te avisamos por WhatsApp. Estas empresas pueden tratar datos fuera de la Unión Europea con las garantías aprobadas por la Comisión Europea.</td></tr>
+    </table>
+    <h2>4. Tus derechos</h2>
+    <p>Puedes acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y retirar el consentimiento que nos diste. Para ello, escribe o llama al contacto indicado arriba.</p>
+    <p>Si consideras que no te hemos atendido bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>) o ante la Agencia Vasca de Protección de Datos.</p>
+    <h2>5. Cookies</h2>
+    <p>Esta web no usa cookies de seguimiento ni de publicidad. En tu navegador solo se guardan el idioma que has elegido y la referencia de tus citas, para que puedas verlas al volver a abrir la página. Puedes borrarlos limpiando los datos del navegador.</p>
+    <p>El mapa lo muestra Google Maps; al cargar esa parte, Google puede recibir datos de tu conexión según sus propias condiciones.</p>
+    <h2>6. Propiedad intelectual</h2>
+    <p>Los textos y las fotos de esta web pertenecen al titular. No pueden copiarse ni utilizarse sin su permiso.</p>
+    <a class="volver" href="index.html">← Volver al inicio</a>
+  `;
+  const h = new Date();
+  const MESES = {
+    es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+    eu:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
+  };
+  $("hoy").textContent = L === "eu"
+    ? `${h.getFullYear()}ko ${MESES.eu[h.getMonth()].slice(0,-1)}ak ${h.getDate()}`
+    : `${h.getDate()} de ${MESES.es[h.getMonth()]} de ${h.getFullYear()}`;
+}
+
+document.querySelector(".idiomas").onclick = (e) => {
+  const b = e.target.closest("button[data-lang]"); if (!b) return;
+  L = b.dataset.lang;
+  try { localStorage.setItem("milenium_idioma", JSON.stringify(L)); } catch {}
+  pintar();
+};
+
+fetch(API + "/api/config").then(r => r.json()).then(d => { cfg = d.config; pintar(); })
+  .catch(() => { cfg = CONFIG_DEMO; pintar(); });
+</script>
+</body>
+</html>
