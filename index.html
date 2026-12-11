@@ -151,6 +151,38 @@ h2+.titulo{text-align:center;font-size:clamp(24px,5vw,32px);font-weight:500;marg
 .resumen{background:#1f1b14;border:1px solid #4a3d29;border-radius:var(--r);padding:14px 16px;font-size:14px;margin:18px 0}
 .resumen b{color:#fff;font-weight:600}
 .resumen .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.franjas{margin-top:14px}
+.fTit{display:block;font-size:12px;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.chipsF{display:flex;gap:8px;flex-wrap:wrap}
+.chipsF button{background:var(--negro2);border:1px solid var(--gris);color:#fff;border-radius:99px;padding:8px 14px;font-size:14px}
+.chipsF button.sel{border-color:var(--oro);background:#2a2418}
+.horasF{display:flex;gap:10px;margin-top:10px}
+.horasF label{flex:1}
+.horasF span{display:block;font-size:11px;color:#999;margin-bottom:4px}
+.horasF input{width:100%;background:var(--negro2);border:1px solid var(--gris);border-radius:10px;color:#fff;padding:10px;font:inherit;font-size:15px}
+.horasF input:focus{outline:none;border-color:var(--oro)}
+.verMes{display:block;width:100%;margin-top:16px;background:none;border:1px solid var(--gris);color:#ccc;border-radius:10px;padding:11px;font-size:14px}
+.verMes:hover{border-color:var(--oro);color:#fff}
+.mesTop{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.mesTop b{font-size:16px;font-weight:500;text-transform:capitalize}
+.mesTop button{background:var(--negro2);border:1px solid var(--gris);color:#fff;border-radius:8px;width:38px;height:38px;font-size:18px}
+.cabMes,.rejMes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cabMes{font-size:11px;color:#888;text-align:center;margin-bottom:4px}
+.celM{aspect-ratio:1;border:1px solid var(--gris);border-radius:8px;background:var(--negro2);color:#777;
+  display:grid;place-items:center;font-size:14px;position:relative}
+.celM.hueca{border:0;background:none}
+.celM.l2{color:#fff;border-color:#3f6b4f;background:#16301f}
+.celM.l2:hover{border-color:var(--oro)}
+.celM.l1{color:#666}
+.celM.l0{color:#4a4a4a;text-decoration:line-through}
+.celM.sel{border-color:var(--oro);background:var(--oro);color:#fff;font-weight:600}
+.celM:disabled{cursor:default}
+.legMes{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#999;margin-top:10px}
+.legMes>span{display:inline-flex;align-items:center;gap:5px}
+.legMes i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--gris)}
+.legMes .l2{background:#16301f;border-color:#3f6b4f}
+.legMes .l1{background:var(--negro2)}
+.legMes .l0{background:#151515}
 #tuCita{background:var(--negro);color:#fff;max-width:none}
 #tuCita .in{max-width:720px;margin:0 auto}
 #tuCita h2{color:var(--oro)}
@@ -267,6 +299,29 @@ footer a{color:#aaa;display:inline-block;margin-top:10px}
     <div class="paso">
       <div class="et"><span class="num">3</span><span data-t="pDia">Día</span></div>
       <div class="dias" id="dias"></div>
+      <div class="franjas">
+        <span class="fTit" data-t="cuando">¿Cuándo te viene bien?</span>
+        <div class="chipsF" id="chipsF">
+          <button data-f="todo" class="sel" data-t="fCualquiera">Cualquier hora</button>
+          <button data-f="man" data-t="fManana">Mañanas</button>
+          <button data-f="tar" data-t="fTarde">Tardes</button>
+        </div>
+        <div class="horasF">
+          <label><span data-t="fDesde">Desde</span><input type="time" id="fDesde" step="900"></label>
+          <label><span data-t="fHasta">Hasta</span><input type="time" id="fHasta" step="900"></label>
+        </div>
+      </div>
+      <button class="verMes" id="verMes" data-t="verMes">Ver el mes completo</button>
+      <div class="oculto" id="cajaMes">
+        <div class="mesTop"><button id="mesAnt" aria-label="Anterior">‹</button><b id="mesTit"></b><button id="mesSig" aria-label="Siguiente">›</button></div>
+        <div class="cabMes" id="cabMes"></div>
+        <div class="rejMes" id="rejMes"></div>
+        <div class="legMes">
+          <span><i class="l2"></i><span data-t="legLibre">Queda sitio</span></span>
+          <span><i class="l1"></i><span data-t="legLleno">Completo</span></span>
+          <span><i class="l0"></i><span data-t="legCerrado">Cerrado</span></span>
+        </div>
+      </div>
     </div>
     <div class="paso">
       <div class="et"><span class="num">4</span><span data-t="pHora">Hora</span></div>
@@ -367,6 +422,11 @@ const T = {
     tcPlazo:"Ya no se puede cambiar por la web: hay que hacerlo con al menos {h} h de antelación.",
     tcLlama:"Llama a la peluquería: {tel}",
     errOcupado:"Ese hueco acaba de ocuparse. Elige otro, por favor.",
+    cuando:"¿Cuándo te viene bien?", fCualquiera:"Cualquier hora", fManana:"Mañanas", fTarde:"Tardes",
+    fDesde:"Desde", fHasta:"Hasta", verMes:"Ver el mes completo", ocultarMes:"Ocultar el mes",
+    legLibre:"Queda sitio", legLleno:"Completo", legCerrado:"Cerrado",
+    mesSinHuecos:"Ningún día de este mes tiene hueco en esa franja. Prueba con otro mes o quita el filtro.",
+    sinHuecosFranja:"No queda ningún hueco en esa franja este día.",
   },
   eu: {
     navServicios:"Zerbitzuak", navGaleria:"Argazkiak", navDonde:"Non gauden", navReservar:"Hitzordua",
@@ -408,6 +468,11 @@ const T = {
     tcPlazo:"Jada ezin da webgunetik aldatu: gutxienez {h} ordu lehenago egin behar da.",
     tcLlama:"Deitu ileapaindegira: {tel}",
     errOcupado:"Ordu hori oraintxe hartu dute. Aukeratu beste bat, mesedez.",
+    cuando:"Noiz datorkizu ondo?", fCualquiera:"Edozein ordu", fManana:"Goizez", fTarde:"Arratsaldez",
+    fDesde:"Noiztik", fHasta:"Noiz arte", verMes:"Hilabete osoa ikusi", ocultarMes:"Hilabetea ezkutatu",
+    legLibre:"Lekua dago", legLleno:"Beteta", legCerrado:"Itxita",
+    mesSinHuecos:"Hilabete honetan ez dago egunik tarte horretan libre. Saiatu beste hilabete batekin edo kendu iragazkia.",
+    sinHuecosFranja:"Egun honetan ez dago ordu librerik tarte horretan.",
   },
 };
 const DIAS = {
@@ -483,6 +548,7 @@ function pintarTextos(){
   document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("act", b.dataset.lang === L));
   $("textoAcepto").innerHTML = t("acepto");
   $("pasoPersonas").classList.toggle("oculto", (cfg?.maxPersonas || 4) < 2);
+  $("verMes").classList.toggle("oculto", sinServidor);
   $("demoAviso").classList.toggle("oculto", !sinServidor);
   if (sinServidor) $("demoAviso").innerHTML = t("demoAviso");
 }
@@ -560,6 +626,7 @@ $("personas").onclick = (e) => {
   sel.n = Number(b.dataset.n); sel.hora = null;
   while (sel.personas.length < sel.n) sel.personas.push({nombre:"", servicio:sel.personas[0].servicio});
   pintarPersonas(); cargarHoras(); revisar();
+  if (mesAbierto) cargarMes();
 };
 $("bloquesPersonas").onclick = (e) => {
   const c = e.target.closest(".chip"); if (!c) return;
@@ -569,6 +636,7 @@ $("bloquesPersonas").onclick = (e) => {
   // Solo se marca el elegido: redibujar todo quitaría el foco de los nombres.
   bloque.querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === c));
   cargarHoras(); revisar();
+  if (mesAbierto) cargarMes();
 };
 $("bloquesPersonas").addEventListener("input", (e) => {
   if (!e.target.classList.contains("nom")) return;
@@ -599,6 +667,11 @@ $("dias").onclick = (e) => {
   const b = e.target.closest(".dia"); if (!b || b.disabled) return;
   sel.fecha = b.dataset.f; sel.hora = null;
   pintarDias(); cargarHoras(); revisar();
+  if (mesAbierto){
+    const m = sel.fecha.slice(0,7);
+    if (m !== mesCliente) mesCliente = m;
+    cargarMes();
+  }
 };
 
 let pedido = 0, primerHueco = null;
@@ -611,9 +684,11 @@ async function cargarHoras(){
   try {
     const d = await api(`/api/huecos?fecha=${sel.fecha}&servicios=${encodeURIComponent(lista)}`);
     if (n !== pedido) return;
-    const hs = d.huecos || [];
-    primerHueco = hs[0] || null;
-    if (!hs.length){ $("horas").innerHTML = `<p class="vacio">${sel.n>1 ? t("sinHuecosGrupo",{n:sel.n}) : t("sinHuecos")}</p>`; return; }
+    const todos = d.huecos || [];
+    primerHueco = todos[0] || null;
+    if (!todos.length){ $("horas").innerHTML = `<p class="vacio">${sel.n>1 ? t("sinHuecosGrupo",{n:sel.n}) : t("sinHuecos")}</p>`; return; }
+    const hs = todos.filter(enFranja);
+    if (!hs.length){ $("horas").innerHTML = `<p class="vacio">${t("sinHuecosFranja")}</p>`; return; }
     $("horas").innerHTML = htmlHoras(hs, sel.hora);
   } catch {
     if (n === pedido) $("horas").innerHTML = `<p class="vacio">${t("errAgenda")}</p>`;
@@ -726,12 +801,110 @@ function cambiarIdioma(nuevo){
   pintarTextos(); pintarInfo(); pintarPersonas(); pintarDias(); cargarHoras(); revisar(); cargarMias();
   if (estadoHecho) mostrarHecho(estadoHecho);   // también el mensaje de «solicitud enviada»
   if (cita) pintarCita();
+  $("verMes").textContent = t(mesAbierto ? "ocultarMes" : "verMes");
+  if (mesAbierto) cargarMes();
 }
 document.querySelector(".idiomas").onclick = (e) => {
   const b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === L) return;
   cambiarIdioma(b.dataset.lang);
 };
 
+
+
+// ===================== Franja horaria y calendario del mes =====================
+const franja = { desde:"", hasta:"" };
+let mesCliente = null, pedidoMes = 0, mesAbierto = false;
+
+const enFranja = (h) => (!franja.desde || aMin(h) >= aMin(franja.desde)) && (!franja.hasta || aMin(h) <= aMin(franja.hasta));
+
+$("chipsF").onclick = (e) => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  const v = b.dataset.f;
+  franja.desde = v === "tar" ? "14:00" : "";
+  franja.hasta = v === "man" ? "14:00" : "";
+  $("fDesde").value = franja.desde;
+  $("fHasta").value = franja.hasta;
+  marcarChip(v);
+  trasCambiarFranja();
+};
+function marcarChip(v){ $("chipsF").querySelectorAll("button").forEach(x => x.classList.toggle("sel", x.dataset.f === v)); }
+["fDesde","fHasta"].forEach(id => $(id).addEventListener("change", () => {
+  franja.desde = $("fDesde").value; franja.hasta = $("fHasta").value;
+  marcarChip(franja.desde || franja.hasta ? "" : "todo");
+  trasCambiarFranja();
+}));
+function trasCambiarFranja(){
+  sel.hora = null;
+  cargarHoras();
+  if (mesAbierto) cargarMes();
+  revisar();
+}
+
+$("verMes").onclick = () => {
+  mesAbierto = !mesAbierto;
+  $("cajaMes").classList.toggle("oculto", !mesAbierto);
+  $("verMes").textContent = t(mesAbierto ? "ocultarMes" : "verMes");
+  if (mesAbierto){
+    if (!mesCliente) mesCliente = (sel.fecha || ahoraMadrid().fecha).slice(0,7);
+    cargarMes();
+  }
+};
+$("mesAnt").onclick = () => moverMesCliente(-1);
+$("mesSig").onclick = () => moverMesCliente(1);
+function moverMesCliente(n){
+  const [a,m] = mesCliente.split("-").map(Number);
+  mesCliente = new Date(Date.UTC(a, m-1+n, 1)).toISOString().slice(0,7);
+  cargarMes();
+}
+
+async function cargarMes(){
+  if (!cfg) return;
+  const hoy = ahoraMadrid().fecha, tope = sumarDias(hoy, cfg.diasVista || 21);
+  const [a,m] = mesCliente.split("-").map(Number);
+  const ultimo = new Date(Date.UTC(a, m, 0)).getUTCDate();
+  const ini = `${mesCliente}-01`, fin = `${mesCliente}-${String(ultimo).padStart(2,"0")}`;
+  $("mesTit").textContent = `${MESES[L][m-1]} ${a}`;
+  $("cabMes").innerHTML = (L === "eu" ? ["al","ar","az","og","ol","lr","ig"] : ["L","M","X","J","V","S","D"])
+    .map(d => `<span>${d}</span>`).join("");
+
+  const hueco = (new Date(Date.UTC(a, m-1, 1)).getUTCDay() + 6) % 7;
+  const pinta = (estados) => {
+    let html = "";
+    for (let i = 0; i < hueco; i++) html += `<div class="celM hueca"></div>`;
+    for (let d = 1; d <= ultimo; d++){
+      const f = `${mesCliente}-${String(d).padStart(2,"0")}`;
+      const fuera = f < hoy || f > tope;
+      const e = fuera ? 0 : (estados ? estados[f] ?? 1 : 1);
+      html += `<button class="celM l${e} ${sel.fecha===f?"sel":""}" data-f="${f}" ${e===2?"":"disabled"}>${d}</button>`;
+    }
+    $("rejMes").innerHTML = html;
+  };
+  pinta(null);
+  if (!todosServicios()) return;
+
+  const n = ++pedidoMes;
+  const q = new URLSearchParams({ desde: ini < hoy ? hoy : ini, hasta: fin > tope ? tope : fin,
+    min: String(duracionTotal()) });
+  if (franja.desde) q.set("h1", franja.desde);
+  if (franja.hasta) q.set("h2", franja.hasta);
+  try {
+    const d = await api("/api/dias?" + q);
+    if (n !== pedidoMes || !mesAbierto) return;
+    pinta(d.dias || {});
+    const hayAlguno = Object.values(d.dias || {}).some(v => v === 2);
+    if (!hayAlguno){
+      const p = document.createElement("p");
+      p.className = "vacio"; p.textContent = t("mesSinHuecos");
+      $("rejMes").after(p); setTimeout(() => p.remove(), 8000);
+    }
+  } catch {}
+}
+$("rejMes").onclick = (e) => {
+  const b = e.target.closest(".celM:not(.hueca)"); if (!b || b.disabled) return;
+  sel.fecha = b.dataset.f; sel.hora = null;
+  pintarDias(); cargarMes(); cargarHoras(); revisar();
+  $("horas").scrollIntoView({ behavior:"smooth", block:"center" });
+};
 
 // ============================ Tu cita (enlace del WhatsApp) ============================
 const citaId = new URLSearchParams(location.search).get("cita");
