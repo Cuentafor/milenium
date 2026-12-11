@@ -74,6 +74,49 @@ dialog h3{margin-bottom:14px}
 .nota{font-size:13px;color:var(--suave);margin-top:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#f1ece4;border:1px solid var(--linea);border-radius:99px;padding:4px 10px;font-size:13px;margin:0 6px 6px 0}
 .chip a{color:var(--mal);text-decoration:none;font-weight:700}
+.mesTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mesTop b{font-size:17px;text-transform:capitalize}
+.cabDias,.rejilla-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cabDias{font-size:11px;color:var(--suave);text-align:center;margin-bottom:4px;font-weight:600}
+.celda{aspect-ratio:1;border:1px solid var(--linea);border-radius:8px;background:#fff;padding:3px;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;cursor:pointer}
+.celda.vacia{border:0;background:none;cursor:default}
+.celda .n{font-weight:600;line-height:1}
+.celda .q{font-size:10px;color:var(--suave);line-height:1}
+.celda.hoy{outline:2px solid var(--negro);outline-offset:-2px}
+.celda.sel{outline:2px solid var(--oro);outline-offset:-2px}
+.celda.c0{background:#fff}
+.celda.c1{background:#fdf1dc}
+.celda.c2{background:#fbe3cd}
+.celda.c3{background:#f6cfc4}
+.celda.cx{background:#efeae3;color:#aaa}
+.celda.cx .n{text-decoration:line-through}
+.celda .pend{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--pend)}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--suave);margin:10px 0 6px}
+.leyenda span{display:inline-flex;align-items:center;gap:4px}
+.leyenda i{width:11px;height:11px;border-radius:3px;border:1px solid var(--linea);display:inline-block}
+.leyenda .c0{background:#fff}.leyenda .c1{background:#fdf1dc}.leyenda .c2{background:#fbe3cd}
+.leyenda .c3{background:#f6cfc4}.leyenda .cx{background:#efeae3}
+.libre{color:var(--ok);font-size:13px}
+#hoja{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  body > *:not(#hoja){display:none!important}
+  #hoja{display:block!important;padding:0;font-size:12px;color:#000}
+  #hoja h1{font-size:17px;margin-bottom:2px}
+  #hoja h2{font-size:14px;margin:14px 0 4px;border-bottom:1px solid #000;padding-bottom:2px}
+  #hoja h2::first-letter{text-transform:uppercase}
+  #hoja table{width:100%;border-collapse:collapse;margin-bottom:6px}
+  #hoja td,#hoja th{border:1px solid #999;padding:3px 5px;text-align:left;font-size:11px}
+  #hoja th{background:#eee}
+  #hoja .meta{color:#555;font-size:10px;margin-bottom:10px}
+  #hoja .vacioP{color:#777;font-style:italic}
+  #hoja .dia-bloque{page-break-inside:avoid}
+  #hoja .mesG{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  #hoja .mesG div{border:1px solid #999;min-height:70px;padding:2px;font-size:9px}
+  #hoja .mesG .cab{min-height:0;background:#eee;text-align:center;font-weight:bold}
+  @page{margin:12mm}
+}
 .qr{display:grid;place-items:center;gap:12px}
 .qr svg{border:1px solid var(--linea);border-radius:12px;background:#fff}
 </style>
@@ -92,6 +135,7 @@ dialog h3{margin-bottom:14px}
   <header><b>MILENIUM</b><button id="salir">Salir</button></header>
   <nav class="tabs">
     <button data-tab="agenda" class="act">Agenda <span class="badge oculto" id="nPend"></span></button>
+    <button data-tab="mes">Mes</button>
     <button data-tab="clientes">Clientes</button>
     <button data-tab="ajustes">Ajustes</button>
   </nav>
@@ -111,6 +155,23 @@ dialog h3{margin-bottom:14px}
         <button class="btn sec" id="nuevaBtn">➕ Cita manual</button>
         <button class="btn sec" id="cerrarBtn">🔒 Cerrar un rato</button>
       </div>
+    </section>
+
+    <!-- MES -->
+    <section id="t-mes" class="oculto">
+      <div class="mesTop">
+        <button class="btn sec peq" id="mesAnt">‹</button>
+        <b id="mesTit"></b>
+        <button class="btn sec peq" id="mesSig">›</button>
+      </div>
+      <div class="cabDias"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="rejilla-mes" id="rejillaMes"></div>
+      <div class="leyenda">
+        <span><i class="c0"></i>Libre</span><span><i class="c1"></i>A medias</span>
+        <span><i class="c2"></i>Casi lleno</span><span><i class="c3"></i>Completo</span><span><i class="cx"></i>Cerrado</span>
+      </div>
+      <div id="detalleDia"></div>
+      <p style="margin-top:16px"><button class="btn sec" id="imprimirBtn" style="width:100%">🖨️ Imprimir la agenda</button></p>
     </section>
 
     <!-- CLIENTES -->
@@ -167,6 +228,7 @@ dialog h3{margin-bottom:14px}
           <label class="c"><span>Antelación mín. (min)</span><input id="cAnt" type="number" min="0" step="15"></label>
           <label class="c"><span>Días a la vista</span><input id="cVista" type="number" min="1" max="90"></label>
           <label class="c"><span>Personas por reserva</span><input id="cMaxP" type="number" min="1" max="6"></label>
+          <label class="c"><span>Margen para cambiar (h)</span><input id="cMargen" type="number" min="0" max="72"></label>
         </div>
       </div>
 
@@ -203,6 +265,17 @@ dialog h3{margin-bottom:14px}
           <button class="btn sec" id="probarRec">Probarlo ahora</button>
         </div>
         <p class="nota">Hace falta tener puesto el Cron Trigger <b>0 * * * *</b> en Cloudflare.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Copia de seguridad</h3>
+        <div class="sw"><span>Mandarme la agenda por Telegram cada noche</span><input type="checkbox" id="cRespAct"></div>
+        <div class="g2" style="margin-top:12px;align-items:end">
+          <label class="c"><span>Días que incluye</span><input id="cRespDias" type="number" min="1" max="60"></label>
+          <button class="btn sec" id="probarResp">Mandármela ahora</button>
+        </div>
+        <p class="nota" style="margin:12px 0 8px">Descargar en este ordenador:</p>
+        <div class="g2"><button class="btn sec" id="bajarCitas">⬇️ Citas (Excel)</button><button class="btn sec" id="bajarClientes">⬇️ Clientes (Excel)</button></div>
       </div>
 
       <div class="tarjeta">
@@ -271,6 +344,19 @@ dialog h3{margin-bottom:14px}
   <div class="g2" style="margin-top:16px"><button class="btn sec" onclick="dNueva.close()">Cancelar</button><button class="btn" id="nGuardar">Guardar</button></div>
 </dialog>
 
+<dialog id="dImprimir">
+  <h3>Imprimir la agenda</h3>
+  <div class="rejilla">
+    <label class="c"><span>Qué imprimir</span><select id="impQue">
+      <option value="dia">Un día</option><option value="semana" selected>Una semana</option><option value="mes">Un mes entero</option>
+    </select></label>
+    <label class="c"><span>A partir de</span><input type="date" id="impFecha"></label>
+    <div class="sw"><span>Dejar una columna en blanco para apuntar a mano</span><input type="checkbox" id="impHueco" checked></div>
+  </div>
+  <div class="g2" style="margin-top:16px"><button class="btn sec" onclick="dImprimir.close()">Cancelar</button><button class="btn" id="impHacer">Imprimir</button></div>
+</dialog>
+
+<div id="hoja"></div>
 <div class="toast oculto" id="toast"></div>
 
 <script>
@@ -325,9 +411,13 @@ $("pin").onkeydown = (e) => { if (e.key === "Enter") entrar(); };
 $("salir").onclick = salir;
 
 async function cargar(){
-  D = await api("datos?dias=14");
+  // Se pide desde el primer día del mes que se está mirando, o desde hace dos semanas.
+  const ini = mesVista + "-01";
+  const atras = sumarDias(new Date().toISOString().slice(0,10), -14);
+  D = await api("datos?desde=" + (ini < atras ? ini : atras));
   if (!D.ok) throw new Error(D.error);
   pintarAgenda(); pintarClientes(); pintarAjustes();
+  if (!$("t-mes").classList.contains("oculto")) pintarMes();
 }
 setInterval(() => {
   if (PIN && !document.hidden && !$("dCli").open && !$("dNueva").open && $("t-ajustes").classList.contains("oculto")) cargar().catch(()=>{});
@@ -336,7 +426,8 @@ setInterval(() => {
 document.querySelector(".tabs").onclick = (e) => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("act", x === b));
-  ["agenda","clientes","ajustes"].forEach(t => $("t-"+t).classList.toggle("oculto", t !== b.dataset.tab));
+  ["agenda","mes","clientes","ajustes"].forEach(t => $("t-"+t).classList.toggle("oculto", t !== b.dataset.tab));
+  if (b.dataset.tab === "mes") pintarMes();
 };
 
 // ---------- agenda
@@ -397,12 +488,13 @@ $("listaCitas").onclick = async (e) => {
   } catch {} finally { b.disabled = false; }
 };
 
-$("nuevaBtn").onclick = () => {
+function abrirNueva(fecha){
   $("nServ").innerHTML = D.config.servicios.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} (${s.min} min)</option>`).join("");
-  $("nFecha").value = filtro === "manana" ? sumarDias(D.hoy,1) : D.hoy;
+  $("nFecha").value = fecha || (filtro === "manana" ? sumarDias(D.hoy,1) : D.hoy);
   $("nHora").value = ""; $("nNom").value = ""; $("nTel").value = "";
   $("dNueva").showModal();
-};
+}
+$("nuevaBtn").onclick = () => abrirNueva(null);
 $("nGuardar").onclick = async () => {
   const datos = { fecha:$("nFecha").value, hora:$("nHora").value, servicio:$("nServ").value, nombre:$("nNom").value.trim() || "Cita manual", telefono:$("nTel").value };
   if (!datos.fecha || !datos.hora){ toast("Pon día y hora"); return; }
@@ -415,6 +507,123 @@ $("cerrarBtn").onclick = () => {
   document.querySelector('[data-tab="ajustes"]').click();
   $("bFecha").value = filtro === "manana" ? sumarDias(D.hoy,1) : D.hoy;
   $("bFecha").scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+
+// ============================== Calendario del mes ==============================
+let mesVista = new Date().toISOString().slice(0,7);   // "AAAA-MM"
+let diaSel = null;
+
+const aMin = (s) => { const [h,m] = String(s).split(":").map(Number); return h*60+m; };
+const aHora = (m) => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+
+// Tramos de apertura de un día, ya descontados los ratos bloqueados a mano.
+function tramosLibres(f){
+  const c = D.config;
+  if ((c.cerrados||[]).includes(f)) return [];
+  const d = new Date(f+"T12:00:00Z").getUTCDay();
+  let tramos = (c.horario[String(d)]||[]).map(x => x.split("-").map(y => aMin(y.trim()))).filter(([a,b]) => b > a);
+  for (const b of (c.bloqueos||[]).filter(x => x.f === f)){
+    const bi = aMin(b.i), bf = aMin(b.fin), nuevos = [];
+    for (const [a,z] of tramos){
+      if (bf <= a || bi >= z){ nuevos.push([a,z]); continue; }
+      if (bi > a) nuevos.push([a, bi]);
+      if (bf < z) nuevos.push([bf, z]);
+    }
+    tramos = nuevos;
+  }
+  return tramos;
+}
+const citasDe = (f) => D.reservas.filter(r => r.fecha === f && ["pendiente","aprobada"].includes(r.estado))
+  .sort((a,b) => a.inicio.localeCompare(b.inicio));
+
+// Huecos libres del día, como intervalos "11:15–13:30"
+function huecosDe(f){
+  const ocupadas = citasDe(f).map(r => [aMin(r.inicio), aMin(r.fin)]).sort((a,b) => a[0]-b[0]);
+  const libres = [];
+  for (let [a,z] of tramosLibres(f)){
+    let t = a;
+    for (const [oi,of_] of ocupadas){
+      if (of_ <= t || oi >= z) continue;
+      if (oi > t) libres.push([t, oi]);
+      t = Math.max(t, of_);
+    }
+    if (t < z) libres.push([t, z]);
+  }
+  return libres;
+}
+function ocupacion(f){
+  const abierto = tramosLibres(f).reduce((s,[a,z]) => s + (z-a), 0);
+  if (!abierto) return { cerrado:true, pct:0, n:0, pend:false };
+  const cs = citasDe(f);
+  const ocupado = cs.reduce((s,r) => s + (aMin(r.fin) - aMin(r.inicio)), 0);
+  return { cerrado:false, pct: ocupado/abierto, n: cs.length, pend: cs.some(r => r.estado === "pendiente") };
+}
+
+function pintarMes(){
+  if (!D) return;
+  const [a,m] = mesVista.split("-").map(Number);
+  $("mesTit").textContent = `${MESES[m-1]} ${a}`;
+  const primero = new Date(Date.UTC(a, m-1, 1));
+  const dias = new Date(Date.UTC(a, m, 0)).getUTCDate();
+  const hueco = (primero.getUTCDay() + 6) % 7;        // lunes primero
+  let html = "";
+  for (let i = 0; i < hueco; i++) html += `<div class="celda vacia"></div>`;
+  for (let d = 1; d <= dias; d++){
+    const f = `${a}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const o = ocupacion(f);
+    const clase = o.cerrado ? "cx" : o.pct === 0 ? "c0" : o.pct < 0.5 ? "c1" : o.pct < 0.85 ? "c2" : "c3";
+    html += `<div class="celda ${clase} ${f===D.hoy?"hoy":""} ${f===diaSel?"sel":""}" data-f="${f}">
+      ${o.pend?'<span class="pend"></span>':""}
+      <span class="n">${d}</span>${o.n?`<span class="q">${o.n}</span>`:""}</div>`;
+  }
+  $("rejillaMes").innerHTML = html;
+  pintarDetalle();
+}
+$("mesAnt").onclick = () => moverMes(-1);
+$("mesSig").onclick = () => moverMes(1);
+async function moverMes(n){
+  const [a,m] = mesVista.split("-").map(Number);
+  const d = new Date(Date.UTC(a, m-1+n, 1));
+  mesVista = d.toISOString().slice(0,7);
+  diaSel = null;
+  pintarMes();
+  await cargar().catch(()=>{});   // por si hace falta traer meses anteriores
+}
+$("rejillaMes").onclick = (e) => {
+  const c = e.target.closest(".celda:not(.vacia)"); if (!c) return;
+  diaSel = diaSel === c.dataset.f ? null : c.dataset.f;
+  pintarMes();
+};
+
+function pintarDetalle(){
+  if (!diaSel){ $("detalleDia").innerHTML = ""; return; }
+  const cs = citasDe(diaSel), libres = huecosDe(diaSel);
+  const cerrado = (D.config.cerrados||[]).includes(diaSel);
+  $("detalleDia").innerHTML = `<div class="tarjeta" style="margin-top:14px">
+    <h3>${fechaLarga(diaSel)}</h3>
+    ${cs.length ? cs.map(r => `<div style="padding:6px 0;border-bottom:1px solid var(--linea)">
+        <b>${r.inicio}–${r.fin}</b> · ${esc(r.personas[0].nombre)}${r.personas.length>1?` +${r.personas.length-1}`:""}
+        <span class="est ${r.estado}" style="margin-left:6px">${EST[r.estado]}</span><br>
+        <small style="color:var(--suave)">${r.personas.map(p => esc(p.servicio)).join(" + ")} · ${verTel(r.telefono)}</small></div>`).join("")
+      : `<p class="nota">Sin citas.</p>`}
+    <p class="libre" style="margin-top:10px">${cerrado ? "🔒 Día cerrado"
+      : libres.length ? "Libre: " + libres.map(([a,b]) => `${aHora(a)}–${aHora(b)}`).join(" · ")
+      : tramosLibres(diaSel).length ? "Completo" : "Cerrado ese día de la semana"}</p>
+    <div class="g2" style="margin-top:12px">
+      <button class="btn sec peq" data-dia="${cerrado?"abrir":"cerrar"}">${cerrado?"🔓 Abrir el día":"🔒 Cerrar el día"}</button>
+      <button class="btn sec peq" data-dia="cita">➕ Apuntar cita</button>
+    </div></div>`;
+}
+$("detalleDia").onclick = async (e) => {
+  const acc = e.target.closest("[data-dia]")?.dataset.dia; if (!acc) return;
+  if (acc === "cita"){ abrirNueva(diaSel); return; }
+  const cfg = JSON.parse(JSON.stringify(D.config));
+  cfg.cerrados = acc === "cerrar" ? [...new Set([...(cfg.cerrados||[]), diaSel])] : (cfg.cerrados||[]).filter(x => x !== diaSel);
+  const r = await api("config", { config: cfg });
+  if (!r.ok){ toast(esc(r.error)); return; }
+  toast(acc === "cerrar" ? "Día cerrado" : "Día abierto");
+  await cargar();
 };
 
 // ---------- clientes
@@ -503,6 +712,8 @@ function pintarAjustes(){
     <input data-d="${d}" value="${esc((c.horario[String(d)]||[]).join(", "))}" placeholder="Cerrado"></div>`).join("");
   $("cTramo").value = String(c.tramo||15); $("cAnt").value = c.antelacionMin ?? 60;
   $("cVista").value = c.diasVista || 21; $("cMaxP").value = c.maxPersonas || 4;
+  $("cMargen").value = c.margenCambio ?? 2;
+  $("cRespAct").checked = (c.respaldo?.activo) !== false; $("cRespDias").value = c.respaldo?.dias || 14;
   cerrados = (c.cerrados||[]).filter(f => f >= D.hoy);
   bloqueos = (c.bloqueos||[]).filter(b => b.f >= D.hoy);
   pintarCierres();
@@ -529,6 +740,8 @@ $("guardarCfg").onclick = async () => {
     servicios: [...$("servs").children].map(d => ({ id:d.dataset.id, nombre:d.querySelector(".sN").value.trim(), min:Number(d.querySelector(".sM").value), precio:d.querySelector(".sP").value.trim() })).filter(s => s.nombre),
     horario, tramo:Number($("cTramo").value), antelacionMin:Number($("cAnt").value)||0,
     diasVista:Number($("cVista").value)||21, maxPersonas:Number($("cMaxP").value)||4,
+    margenCambio:Number($("cMargen").value)||0,
+    respaldo:{ activo:$("cRespAct").checked, dias:Number($("cRespDias").value)||14 },
     cerrados, bloqueos,
     galeria: $("cGal").value.split("\n").map(x => x.trim()).filter(Boolean),
     aviso: $("cAviso").value.trim(),
@@ -549,6 +762,107 @@ $("conectarTg").onclick = async () => {
 $("probarRec").onclick = async () => {
   const r = await api("recordatorio", {});
   toast(r.ok ? `Enviado a Telegram (${r.citas} cita(s) mañana).` : esc(r.error));
+};
+
+
+// ============================== Hoja para imprimir ==============================
+$("imprimirBtn").onclick = () => { $("impFecha").value = diaSel || D.hoy; $("dImprimir").showModal(); };
+$("impHacer").onclick = () => {
+  const f = $("impFecha").value || D.hoy;
+  const modo = $("impQue").value, hueco = $("impHueco").checked;
+  $("hoja").innerHTML = modo === "dia" ? hojaDia(f, hueco) : modo === "semana" ? hojaSemana(f, hueco) : hojaMes(f);
+  $("dImprimir").close();
+  setTimeout(() => window.print(), 100);
+};
+const cabecera = (sub) => `<h1>${esc(D.config.negocio.nombre || "Milenium")}</h1>
+  <div class="meta">${esc(sub)} · impreso el ${fechaLarga(D.hoy)}${D.config.negocio.telefono ? " · " + esc(D.config.negocio.telefono) : ""}</div>`;
+
+// Un día: una fila por cada hueco del horario, para poder apuntar a mano encima.
+function hojaDia(f, hueco){
+  const paso = Number(D.config.tramo) || 15;
+  const cs = citasDe(f);
+  const cerrado = (D.config.cerrados||[]).includes(f);
+  const tramos = tramosLibres(f);
+  let filas = "";
+  if (cerrado) filas = `<tr><td colspan="${hueco?5:4}" class="vacioP">Día cerrado</td></tr>`;
+  else if (!tramos.length) filas = `<tr><td colspan="${hueco?5:4}" class="vacioP">Cerrado ese día de la semana</td></tr>`;
+  else for (const [a,z] of tramos) for (let t = a; t < z; t += paso){
+    const r = cs.find(x => aMin(x.inicio) <= t && t < aMin(x.fin));
+    const empieza = r && aMin(r.inicio) === t;
+    filas += `<tr><td><b>${aHora(t)}</b></td>` + (
+      empieza ? `<td>${esc(r.personas[0].nombre)}${r.personas.length>1?` +${r.personas.length-1}`:""}${r.estado==="pendiente"?" (?)":""}</td>
+                 <td>${esc(r.personas.map(p => p.servicio).join(" + "))}</td><td>${verTel(r.telefono)}</td>`
+      : r ? `<td colspan="3" style="background:#f4f4f4"></td>`
+      : `<td></td><td></td><td></td>`) + (hueco ? `<td style="width:22%"></td>` : "") + `</tr>`;
+  }
+  return cabecera(fechaLarga(f)) + `<h2>${fechaLarga(f)}</h2>
+    <table><tr><th>Hora</th><th>Nombre</th><th>Servicio</th><th>Teléfono</th>${hueco?"<th>Notas</th>":""}</tr>${filas}</table>`;
+}
+
+// Una semana: siete bloques seguidos, solo con las citas y los ratos libres.
+function hojaSemana(f, hueco){
+  let out = cabecera("Semana del " + fechaLarga(f));
+  for (let i = 0; i < 7; i++){
+    const d = sumarDias(f, i), cs = citasDe(d), libres = huecosDe(d);
+    const cerrado = (D.config.cerrados||[]).includes(d) || !tramosLibres(d).length;
+    out += `<div class="dia-bloque"><h2>${fechaLarga(d)}${cerrado?" — CERRADO":""}</h2>`;
+    if (!cerrado){
+      out += `<table><tr><th style="width:17%">Hora</th><th>Nombre</th><th>Servicio</th><th style="width:22%">Teléfono</th></tr>`;
+      out += cs.length ? cs.map(r => `<tr><td><b>${r.inicio}–${r.fin}</b></td>
+        <td>${esc(r.personas[0].nombre)}${r.personas.length>1?` +${r.personas.length-1}`:""}${r.estado==="pendiente"?" (?)":""}</td>
+        <td>${esc(r.personas.map(p => p.servicio).join(" + "))}</td><td>${verTel(r.telefono)}</td></tr>`).join("")
+        : `<tr><td colspan="4" class="vacioP">Sin citas</td></tr>`;
+      if (hueco) for (const [a,z] of libres) out += `<tr><td><b>${aHora(a)}–${aHora(z)}</b></td><td colspan="3" class="vacioP">libre</td></tr>`;
+      out += `</table>`;
+    }
+    out += `</div>`;
+  }
+  return out;
+}
+
+// Un mes: rejilla con las horas y los nombres apretados.
+function hojaMes(f){
+  const [a,m] = f.split("-").map(Number);
+  const dias = new Date(Date.UTC(a, m, 0)).getUTCDate();
+  const hueco = (new Date(Date.UTC(a, m-1, 1)).getUTCDay() + 6) % 7;
+  let celdas = ["L","M","X","J","V","S","D"].map(x => `<div class="cab">${x}</div>`).join("");
+  for (let i = 0; i < hueco; i++) celdas += `<div style="border:0"></div>`;
+  for (let d = 1; d <= dias; d++){
+    const fe = `${a}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const cs = citasDe(fe), cerrado = (D.config.cerrados||[]).includes(fe) || !tramosLibres(fe).length;
+    celdas += `<div><b>${d}</b>${cerrado ? " ✕" : ""}<br>` +
+      cs.slice(0,6).map(r => `${r.inicio} ${esc(r.personas[0].nombre.split(" ")[0])}`).join("<br>") +
+      (cs.length > 6 ? `<br>+${cs.length-6}` : "") + `</div>`;
+  }
+  return cabecera(`${MESES[m-1]} ${a}`) + `<h2>${MESES[m-1]} ${a}</h2><div class="mesG">${celdas}</div>`;
+}
+
+// ============================== Descargas y respaldo ==============================
+function bajarCsv(nombre, filas){
+  const csv = filas.map(f => f.map(c => `"${String(c ?? "").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8" }));
+  a.download = nombre; a.click(); URL.revokeObjectURL(a.href);
+}
+$("bajarCitas").onclick = async () => {
+  const d = await api("datos?dias=400");
+  if (!d.ok){ toast("No se pudo descargar"); return; }
+  const filas = [["Fecha","Inicio","Fin","Nombre","Servicio","Telefono","Estado","Origen","Idioma"]];
+  for (const r of d.reservas) for (const p of r.personas)
+    filas.push([r.fecha, p.inicio, r.fin, p.nombre, p.servicio, verTel(r.telefono), EST[r.estado]||r.estado, r.origen||"web", r.idioma||"es"]);
+  bajarCsv(`milenium-citas-${D.hoy}.csv`, filas);
+  toast(`${filas.length-1} línea(s) descargadas`);
+};
+$("bajarClientes").onclick = () => {
+  const filas = [["Nombre","Telefono","Citas","Faltas","Conocido","Bloqueado","Reservas a la vez","Nota"]];
+  for (const c of D.clientes)
+    filas.push([c.nombre||"", verTel(c.id), c.citas||0, c.faltas||0, c.conocido?"si":"no", c.bloqueado?"si":"no", c.maxReservas||1, c.nota||""]);
+  bajarCsv(`milenium-clientes-${D.hoy}.csv`, filas);
+  toast(`${filas.length-1} cliente(s) descargados`);
+};
+$("probarResp").onclick = async () => {
+  const r = await api("respaldo", {});
+  toast(r.ok ? `Mandada a Telegram (${r.citas} cita(s)).` : esc(r.error));
 };
 
 // ---------- QR

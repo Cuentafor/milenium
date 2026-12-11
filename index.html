@@ -7,27 +7,25 @@
 <meta name="description" content="Peluquería de caballeros Milenium, en Ermua (Bizkaia). Corte, barba y rapado. Pide cita online en un minuto.">
 <meta name="theme-color" content="#121212">
 
-<!-- ===== Vista previa al compartir el enlace (WhatsApp, Telegram, Facebook) =====
-     CAMBIA las dos direcciones de abajo por las de tu web cuando la publiques.
-     Tienen que ser direcciones completas (https://...), si no, no sale la foto. -->
+<!-- ===== Vista previa al compartir el enlace (WhatsApp, Telegram, Facebook) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Milenium · Peluquería de caballeros en Ermua">
 <meta property="og:description" content="Pide cita online en un minuto. Corte, barba y rapado.">
-<meta property="og:image" content="https://TU-USUARIO.github.io/milenium/fotos/fachada.jpg">
-<meta property="og:url" content="https://TU-USUARIO.github.io/milenium/">
+<meta property="og:image" content="https://cuentafor.github.io/milenium/fotos/fachada.jpg">
+<meta property="og:url" content="https://cuentafor.github.io/milenium/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="eu_ES">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- ===== Datos del negocio para Google (revisa que todo sea correcto) ===== -->
+<!-- ===== Datos del negocio para Google (revisa que la dirección y el horario sean correctos) ===== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HairSalon",
   "name": "Milenium Peluquería de Caballeros",
   "description": "Peluquería de caballeros en Ermua: corte, barba y rapado.",
-  "image": "https://TU-USUARIO.github.io/milenium/fotos/fachada.jpg",
-  "url": "https://TU-USUARIO.github.io/milenium/",
+  "image": "https://cuentafor.github.io/milenium/fotos/fachada.jpg",
+  "url": "https://cuentafor.github.io/milenium/",
   "telephone": "+34943256039",
   "priceRange": "€",
   "address": {
@@ -153,6 +151,16 @@ h2+.titulo{text-align:center;font-size:clamp(24px,5vw,32px);font-weight:500;marg
 .resumen{background:#1f1b14;border:1px solid #4a3d29;border-radius:var(--r);padding:14px 16px;font-size:14px;margin:18px 0}
 .resumen b{color:#fff;font-weight:600}
 .resumen .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+#tuCita{background:var(--negro);color:#fff;max-width:none}
+#tuCita .in{max-width:720px;margin:0 auto}
+#tuCita h2{color:var(--oro)}
+.ficha{background:var(--negro2);border:1px solid var(--gris);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.ficha .cuando{font-size:22px;font-weight:500;margin:6px 0}
+.ficha .qui{color:#bbb;font-size:14px;padding:3px 0}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acciones .btn{padding:13px 22px;font-size:14px}
+.btn.gris{background:#2f2f2f;color:#fff}
+.btn.rojo{background:#7a3326;color:#fff}
 .demo{background:#2a2418;border:1px solid var(--oro2);color:#e8d7bb;border-radius:var(--r);padding:14px 16px;font-size:14px;margin-bottom:24px}
 .error{background:#3a1d18;border:1px solid #7a3326;color:#ffd9d2;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
 .hecho{text-align:center;padding:30px 10px}
@@ -232,6 +240,14 @@ footer a{color:#aaa;display:inline-block;margin-top:10px}
   <p style="text-align:center;margin-top:24px"><a class="btn sec" id="verResenas" target="_blank" rel="noopener"></a></p>
 </section>
 
+<section class="bloque oculto" id="tuCita">
+ <div class="in">
+  <h2 data-t="tTuCitaSec">Tu cita</h2>
+  <p class="titulo" id="tcTitulo"></p>
+  <div id="tcCuerpo"><p class="vacio"><span class="cargando"></span></p></div>
+ </div>
+</section>
+
 <section class="bloque" id="reservar">
  <div class="in">
   <h2 data-t="tReservaSec">Reserva online</h2>
@@ -260,6 +276,7 @@ footer a{color:#aaa;display:inline-block;margin-top:10px}
       <div class="et"><span class="num">5</span><span data-t="pDatos">Tus datos</span></div>
       <label class="campo"><span data-t="lTelefono">Teléfono (WhatsApp)</span><input id="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 123 456"></label>
       <label class="trampa" aria-hidden="true">Web <input id="web" tabindex="-1" autocomplete="off"></label>
+      <label class="check oculto" id="cajaEspera"><input type="checkbox" id="espera"><span data-t="tcEspera">Avísame si se libera un hueco antes</span></label>
       <label class="check"><input type="checkbox" id="acepto"><span id="textoAcepto"></span></label>
       <div class="resumen oculto" id="resumen"></div>
       <div class="error oculto" id="error"></div>
@@ -337,6 +354,19 @@ const T = {
     comoLlegar:"Cómo llegar", legal:"Aviso legal y privacidad", conQuien:"Con {quien}",
     demoAviso:"<b>Vista previa.</b> La web todavía no está conectada con el servidor de reservas, así que los servicios y el horario que ves son de ejemplo y aún no se pueden pedir citas. Los pasos para conectarla están en la guía.",
     demoHoras:"Aquí saldrán los huecos libres cuando la web esté conectada.",
+    tTuCitaSec:"Tu cita", tcCargando:"Buscando tu cita…",
+    tcNoExiste:"No encontramos esa cita. Puede que se haya anulado o que el enlace esté incompleto.",
+    tcCambiar:"Cambiar la hora", tcAnular:"Anular la cita", tcConfirmar:"Confirmar el cambio",
+    tcDejarlo:"Dejarlo como está", tcPedirOtra:"Pedir otra cita",
+    tcElige:"Elige el nuevo día y la nueva hora. Dura {min} min en total.",
+    tcHecho:"Cambio pedido. Queda pendiente de que te lo confirmen por WhatsApp.",
+    tcAnulada:"Cita anulada. Si quieres, puedes pedir otra cuando te venga bien.",
+    tcConfirmaAnular:"¿Seguro que quieres anular esta cita?",
+    tcEspera:"Avísame si se libera un hueco antes",
+    tcEsperaOk:"Apuntado. Si se libera algo antes, te escribimos por WhatsApp.",
+    tcPlazo:"Ya no se puede cambiar por la web: hay que hacerlo con al menos {h} h de antelación.",
+    tcLlama:"Llama a la peluquería: {tel}",
+    errOcupado:"Ese hueco acaba de ocuparse. Elige otro, por favor.",
   },
   eu: {
     navServicios:"Zerbitzuak", navGaleria:"Argazkiak", navDonde:"Non gauden", navReservar:"Hitzordua",
@@ -365,6 +395,19 @@ const T = {
     comoLlegar:"Nola iritsi", legal:"Lege oharra eta pribatutasuna", conQuien:"{quien}-ekin",
     demoAviso:"<b>Aurrebista.</b> Webgunea ez dago oraindik erreserba zerbitzariarekin konektatuta; ikusten dituzun zerbitzuak eta ordutegia adibideak dira, eta oraindik ezin da hitzordurik eskatu.",
     demoHoras:"Hemen agertuko dira ordu libreak webgunea konektatuta dagoenean.",
+    tTuCitaSec:"Zure hitzordua", tcCargando:"Zure hitzordua bilatzen…",
+    tcNoExiste:"Ez dugu hitzordu hori aurkitu. Agian bertan behera utzi da edo esteka osatu gabe dago.",
+    tcCambiar:"Ordua aldatu", tcAnular:"Hitzordua bertan behera utzi", tcConfirmar:"Aldaketa baieztatu",
+    tcDejarlo:"Dena berdin utzi", tcPedirOtra:"Beste hitzordu bat eskatu",
+    tcElige:"Aukeratu egun eta ordu berria. Guztira {min} min irauten du.",
+    tcHecho:"Aldaketa eskatuta. WhatsApp bidez baieztatu arte zain geratzen da.",
+    tcAnulada:"Hitzordua bertan behera utzi da. Nahi duzunean beste bat eskatu dezakezu.",
+    tcConfirmaAnular:"Ziur hitzordu hau bertan behera utzi nahi duzula?",
+    tcEspera:"Abisatu lehenago ordu bat libratzen bada",
+    tcEsperaOk:"Apuntatuta. Lehenago zerbait libratzen bada, WhatsApp bidez idatziko dizugu.",
+    tcPlazo:"Jada ezin da webgunetik aldatu: gutxienez {h} ordu lehenago egin behar da.",
+    tcLlama:"Deitu ileapaindegira: {tel}",
+    errOcupado:"Ordu hori oraintxe hartu dute. Aukeratu beste bat, mesedez.",
   },
 };
 const DIAS = {
@@ -533,15 +576,24 @@ $("bloquesPersonas").addEventListener("input", (e) => {
   revisar();
 });
 
-function pintarDias(){
+function htmlDias(elegido){
   const hoy = ahoraMadrid().fecha;
   let html = "";
   for (let i = 0; i <= (cfg.diasVista||21); i++){
     const f = sumarDias(hoy, i), d = new Date(f+"T12:00:00Z");
-    html += `<button class="dia ${sel.fecha===f?"sel":""}" data-f="${f}" ${tramos(f).length?"":"disabled"}>
+    html += `<button class="dia ${elegido===f?"sel":""}" data-f="${f}" ${tramos(f).length?"":"disabled"}>
       <small>${i===0?t("hoy"):i===1?t("mnn"):DIAS_C[L][d.getUTCDay()]}</small><b>${d.getUTCDate()}</b><small>${MESES[L][d.getUTCMonth()].slice(0,3)}</small></button>`;
   }
-  $("dias").innerHTML = html;
+  return html;
+}
+function pintarDias(){ $("dias").innerHTML = htmlDias(sel.fecha); }
+
+// Agrupa los huecos en mañana y tarde. Devuelve el HTML de los botones.
+function htmlHoras(hs, elegida){
+  const man = hs.filter(h => aMin(h) < 14*60), tar = hs.filter(h => aMin(h) >= 14*60);
+  const g = (tit, arr) => arr.length ? `<p class="franja">${tit}</p><div class="horas">${arr.map(h =>
+    `<button class="hora ${elegida===h?"sel":""}" data-h="${h}">${h}</button>`).join("")}</div>` : "";
+  return g(t("manana"), man) + g(t("tarde"), tar);
 }
 $("dias").onclick = (e) => {
   const b = e.target.closest(".dia"); if (!b || b.disabled) return;
@@ -549,7 +601,7 @@ $("dias").onclick = (e) => {
   pintarDias(); cargarHoras(); revisar();
 };
 
-let pedido = 0;
+let pedido = 0, primerHueco = null;
 async function cargarHoras(){
   if (sinServidor){ $("horas").innerHTML = `<p class="vacio">${t("demoHoras")}</p>`; return; }
   if (!todosServicios() || !sel.fecha){ $("horas").innerHTML = `<p class="vacio">${t("eligeAntes")}</p>`; return; }
@@ -560,10 +612,9 @@ async function cargarHoras(){
     const d = await api(`/api/huecos?fecha=${sel.fecha}&servicios=${encodeURIComponent(lista)}`);
     if (n !== pedido) return;
     const hs = d.huecos || [];
+    primerHueco = hs[0] || null;
     if (!hs.length){ $("horas").innerHTML = `<p class="vacio">${sel.n>1 ? t("sinHuecosGrupo",{n:sel.n}) : t("sinHuecos")}</p>`; return; }
-    const man = hs.filter(h => aMin(h) < 14*60), tar = hs.filter(h => aMin(h) >= 14*60);
-    const g = (tit, arr) => arr.length ? `<p class="franja">${tit}</p><div class="horas">${arr.map(h => `<button class="hora ${sel.hora===h?"sel":""}" data-h="${h}">${h}</button>`).join("")}</div>` : "";
-    $("horas").innerHTML = g(t("manana"), man) + g(t("tarde"), tar);
+    $("horas").innerHTML = htmlHoras(hs, sel.hora);
   } catch {
     if (n === pedido) $("horas").innerHTML = `<p class="vacio">${t("errAgenda")}</p>`;
   }
@@ -591,6 +642,8 @@ function revisar(){
     $("resumen").innerHTML = `<div style="margin-bottom:8px">${fechaLarga(sel.fecha)}</div>${filas}
       <div class="l" style="border-top:1px solid #4a3d29;margin-top:8px;padding-top:8px"><span>${t("total")}</span><span>${duracionTotal()} ${t("minutos")}</span></div>`;
   } else $("resumen").classList.add("oculto");
+  // La espera solo tiene sentido si no ha cogido ya el primer hueco del día.
+  $("cajaEspera").classList.toggle("oculto", !sel.hora || !primerHueco || sel.hora === primerHueco);
 }
 ["telefono","acepto"].forEach(id => $(id).addEventListener("input", revisar));
 
@@ -601,7 +654,8 @@ $("enviar").onclick = async () => {
   try {
     const d = await api("/api/reservar", {
       personas: sel.personas.slice(0, sel.n).map(p => ({ nombre: p.nombre.trim(), servicio: p.servicio })),
-      fecha: sel.fecha, hora: sel.hora, telefono: $("telefono").value, idioma: L, web: $("web").value,
+      fecha: sel.fecha, hora: sel.hora, telefono: $("telefono").value, idioma: L,
+      esperaAntes: $("espera").checked, web: $("web").value,
     });
     if (!d.ok){
       $("error").textContent = d.error || "Error";
@@ -667,12 +721,161 @@ $("listaMis").onclick = async (e) => {
   cargarMias(); cargarHoras();
 };
 
-document.querySelector(".idiomas").onclick = (e) => {
-  const b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === L) return;
-  L = b.dataset.lang; guardado.set("idioma", L);
+function cambiarIdioma(nuevo){
+  L = nuevo; guardado.set("idioma", L);
   pintarTextos(); pintarInfo(); pintarPersonas(); pintarDias(); cargarHoras(); revisar(); cargarMias();
   if (estadoHecho) mostrarHecho(estadoHecho);   // también el mensaje de «solicitud enviada»
+  if (cita) pintarCita();
+}
+document.querySelector(".idiomas").onclick = (e) => {
+  const b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === L) return;
+  cambiarIdioma(b.dataset.lang);
 };
+
+
+// ============================ Tu cita (enlace del WhatsApp) ============================
+const citaId = new URLSearchParams(location.search).get("cita");
+let cita = null, modoCambio = false, selC = { fecha:null, hora:null }, pedidoC = 0;
+
+function mensajeError(d){
+  if (d.codigo === "plazo"){
+    const tel = cfg?.negocio?.telefono;
+    return t("tcPlazo", { h: cita?.margen ?? 2 }) + (tel ? " " + t("tcLlama", { tel }) : "");
+  }
+  if (d.codigo === "ocupado") return t("errOcupado");
+  if (d.codigo === "noexiste") return t("tcNoExiste");
+  return d.error || "Error";
+}
+
+async function cargarCita(){
+  $("tcCuerpo").innerHTML = `<p class="vacio"><span class="cargando"></span> ${t("tcCargando")}</p>`;
+  try {
+    const d = await api("/api/cita?id=" + encodeURIComponent(citaId));
+    if (!d.ok){ cita = null; $("tcCuerpo").innerHTML = `<p class="vacio">${t("tcNoExiste")}</p>${botonOtra()}`; $("tcTitulo").textContent = ""; return; }
+    cita = d;
+    if (d.reserva.idioma && d.reserva.idioma !== L && !new URLSearchParams(location.search).get("lang")) cambiarIdioma(d.reserva.idioma);
+    pintarCita();
+  } catch {
+    $("tcCuerpo").innerHTML = `<p class="vacio">${t("errAgenda")}</p>`;
+  }
+}
+
+const botonOtra = () => `<div class="acciones"><button class="btn gris" data-acc="otra">${t("tcPedirOtra")}</button></div>`;
+
+function pintarCita(){
+  if (!cita) return;
+  const r = cita.reserva, activa = ["pendiente","aprobada"].includes(r.estado);
+  $("tcTitulo").textContent = T[L].estados[r.estado] || r.estado;
+  let html = `<div class="ficha">
+    <span class="est ${r.estado}">${T[L].estados[r.estado] || r.estado}</span>
+    <div class="cuando">${fechaLarga(r.fecha)} · ${r.inicio}</div>
+    ${r.personas.map(p => `<div class="qui">${p.inicio} · ${esc(p.nombre)} — ${esc(p.servicio)}</div>`).join("")}
+  </div>`;
+
+  if (activa && !modoCambio){
+    html += `<label class="check"><input type="checkbox" id="tcEspera" ${r.esperaAntes?"checked":""}><span>${t("tcEspera")}</span></label>`;
+    if (cita.puedeCambiar){
+      html += `<div class="acciones">
+        <button class="btn" data-acc="cambiar">${t("tcCambiar")}</button>
+        <button class="btn rojo" data-acc="anular">${t("tcAnular")}</button></div>`;
+    } else {
+      html += `<div class="demo" style="margin-top:18px">${t("tcPlazo",{h:cita.margen})}
+        ${cfg?.negocio?.telefono ? `<br><a href="tel:${esc(String(cfg.negocio.telefono).replace(/\s/g,""))}" style="color:var(--oro)">${t("tcLlama",{tel:cfg.negocio.telefono})}</a>` : ""}</div>`;
+    }
+  } else if (activa && modoCambio){
+    html += `<p class="franja">${t("tcElige",{min:r.minutos})}</p>
+      <div class="dias" id="tcDias">${htmlDias(selC.fecha)}</div>
+      <div id="tcHoras" style="margin-top:14px"><p class="vacio">${t("eligeAntes")}</p></div>
+      <div class="error oculto" id="tcError"></div>
+      <div class="acciones">
+        <button class="btn" data-acc="confirmar" ${selC.hora?"":"disabled"}>${t("tcConfirmar")}</button>
+        <button class="btn gris" data-acc="volver">${t("tcDejarlo")}</button></div>`;
+  } else {
+    html += botonOtra();
+  }
+  $("tcCuerpo").innerHTML = html;
+  if (modoCambio && selC.fecha) cargarHorasCita();
+}
+
+async function cargarHorasCita(){
+  const caja = $("tcHoras"); if (!caja) return;
+  const n = ++pedidoC;
+  caja.innerHTML = `<p class="vacio"><span class="cargando"></span> ${t("buscando")}</p>`;
+  try {
+    const d = await api(`/api/huecos?fecha=${selC.fecha}&min=${cita.reserva.minutos}&excluir=${encodeURIComponent(citaId)}`);
+    if (n !== pedidoC || !$("tcHoras")) return;
+    const hs = d.huecos || [];
+    $("tcHoras").innerHTML = hs.length ? htmlHoras(hs, selC.hora) : `<p class="vacio">${t("sinHuecos")}</p>`;
+  } catch {
+    if (n === pedidoC && $("tcHoras")) $("tcHoras").innerHTML = `<p class="vacio">${t("errAgenda")}</p>`;
+  }
+}
+
+$("tcCuerpo").addEventListener("change", async (e) => {
+  if (e.target.id !== "tcEspera") return;
+  const quiere = e.target.checked;
+  const d = await api("/api/espera", { id: citaId, quiere }).catch(() => ({}));
+  if (d.ok){ cita.reserva.esperaAntes = quiere; if (quiere) avisoCita(t("tcEsperaOk")); }
+  else e.target.checked = !quiere;
+});
+
+function avisoCita(texto){
+  const p = document.createElement("div");
+  p.className = "demo"; p.style.marginTop = "14px"; p.textContent = texto;
+  $("tcCuerpo").appendChild(p);
+  setTimeout(() => p.remove(), 6000);
+}
+
+$("tcCuerpo").addEventListener("click", async (e) => {
+  const dia = e.target.closest("#tcDias .dia");
+  if (dia && !dia.disabled){
+    selC.fecha = dia.dataset.f; selC.hora = null;
+    $("tcDias").innerHTML = htmlDias(selC.fecha);
+    cargarHorasCita();
+    const b = $("tcCuerpo").querySelector('[data-acc="confirmar"]'); if (b) b.disabled = true;
+    return;
+  }
+  const hora = e.target.closest("#tcHoras .hora");
+  if (hora){
+    selC.hora = hora.dataset.h;
+    $("tcHoras").querySelectorAll(".hora").forEach(x => x.classList.toggle("sel", x === hora));
+    const b = $("tcCuerpo").querySelector('[data-acc="confirmar"]'); if (b) b.disabled = false;
+    return;
+  }
+  const acc = e.target.closest("[data-acc]")?.dataset.acc;
+  if (!acc) return;
+
+  if (acc === "cambiar"){ modoCambio = true; selC = { fecha:null, hora:null }; pintarCita(); }
+  else if (acc === "volver"){ modoCambio = false; pintarCita(); }
+  else if (acc === "otra"){
+    $("tuCita").classList.add("oculto"); $("reservar").classList.remove("oculto");
+    history.replaceState(null, "", location.pathname);
+    $("reservar").scrollIntoView({ behavior:"smooth" });
+  }
+  else if (acc === "anular"){
+    if (!confirm(t("tcConfirmaAnular"))) return;
+    e.target.disabled = true;
+    const d = await api("/api/cancelar", { id: citaId }).catch(() => ({}));
+    if (!d.ok){ avisoCita(mensajeError(d)); e.target.disabled = false; return; }
+    await cargarCita(); avisoCita(t("tcAnulada"));
+    $("tuCita").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  else if (acc === "confirmar"){
+    if (!selC.fecha || !selC.hora) return;
+    e.target.disabled = true;
+    const d = await api("/api/cambiar", { id: citaId, fecha: selC.fecha, hora: selC.hora }).catch(() => ({}));
+    if (!d.ok){
+      const err = $("tcError");
+      if (err){ err.textContent = mensajeError(d); err.classList.remove("oculto"); }
+      if (d.codigo === "ocupado") cargarHorasCita();
+      e.target.disabled = false;
+      return;
+    }
+    modoCambio = false;
+    await cargarCita(); avisoCita(t("tcHecho"));
+    $("tuCita").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+});
 
 async function iniciar(){
   const d = guardado.get("datos", null);
@@ -685,6 +888,12 @@ async function iniciar(){
   if (d){ sel.personas[0].nombre = d.nombre || ""; $("telefono").value = d.telefono || ""; }
   pintarTextos(); pintarInfo(); pintarPersonas(); pintarDias(); cargarHoras(); revisar();
   if (!sinServidor) cargarMias();
+  if (citaId && !sinServidor){
+    $("tuCita").classList.remove("oculto");
+    $("reservar").classList.add("oculto");
+    await cargarCita();
+    $("tuCita").scrollIntoView({ block:"start" });
+  }
 }
 iniciar();
 </script>
